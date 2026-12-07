@@ -44,13 +44,24 @@ export function Navbar({ onOpenWallet, onNavigate }: NavbarProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenWallet}
-          className="bg-black text-white text-sm md:text-base font-medium px-5 py-2 md:px-7 md:py-2.5 rounded-full hover:bg-gray-800 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          Get Early Access
-        </button>
+        <div className="flex items-center gap-2 md:gap-3 shrink-0">
+          <a
+            href="https://github.com/lordlol13/TingeAI"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center bg-black text-white text-sm md:text-base font-medium px-4 py-2 sm:px-5 md:px-7 md:py-2.5 rounded-full hover:bg-gray-800 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Source Code
+          </a>
+
+          <button
+            type="button"
+            onClick={onOpenWallet}
+            className="bg-black text-white text-sm md:text-base font-medium px-4 py-2 sm:px-5 md:px-7 md:py-2.5 rounded-full hover:bg-gray-800 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Get Early Access
+          </button>
+        </div>
       </div>
     </nav>
   );
