@@ -1,30 +1,25 @@
-# Tiyin — On-Device AI Financial Assistant for Uzbekistan
+# Tiyin
 
-Modern, responsive landing page for **Tiyin**, a local, on-device AI financial assistant built for residents across Uzbekistan to manage everyday payments, recurring bills, and money transfers privately and effortlessly across **Click**, **Payme**, **Uzum**, **Monix**, and **Tez**.
+Landing page for **Tiyin**, an AI finance assistant for Uzbekistan: spending sorted from bank messages, subscriptions, P2P limits, bill splitting, cashback and savings goals, for individuals, families and small businesses.
 
-## Tech Stack
-- **React 19** + **TypeScript**
-- **Tailwind CSS v4** (`@tailwindcss/vite`)
-- **Vite 8**
-- **Lucide React** (icons)
+## Tech stack
 
-## Local Development
+- React 19 and TypeScript
+- Tailwind CSS v4
+- Vite 7
+- Motion, Lenis and Phosphor Icons
+
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Type Check, Tests & Production Build
+## Build
 
 ```bash
-npm run lint
-npm run test
 npm run build
 ```
 
-## Deployment on Vercel
-Configured out-of-the-box via [`vercel.json`](./vercel.json):
-- **Framework Preset**: `Vite`
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
+The site is built into `dist`. Vercel settings are in [`vercel.json`](./vercel.json).

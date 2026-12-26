@@ -1,38 +1,246 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'TT Norms Pro';
-  src: url('/fonts/tt-norms-pro-regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: "Onest";
+  src: url("./assets/fonts/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
-@font-face {
-  font-family: 'TT Norms Pro';
-  src: url('/fonts/tt-norms-pro-semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
+@theme {
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0d2b34;
+  --color-slate: #143b46;
+  --color-mist: #ebf6f8;
+  --color-sky: #7fd3e6;
+  --color-sun: #ffcb3d;
+  --color-leaf: #b9dd86;
+  --color-ember: #bf3d15;
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.2, 1.2, 0.3, 1);
 }
 
-@font-face {
-  font-family: 'TT Norms Pro';
-  src: url('/fonts/tt-norms-pro-semibold.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+/* Every Zone sets --bg and --fg, so anything inside can follow its colours. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
 }
 
-html,
-body {
-  font-family: 'TT Norms Pro', 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  background-color: #F5F5F5;
-  color: #000000;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    background: #7fd3e6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    --bg: #ffffff;
+    --fg: #0d2b34;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  select,
+  label {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: #ffffff;
+  }
 }
 
-* {
-  font-family: inherit;
+@utility wrap {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.4vw, 4.5rem);
+}
+
+@utility headline {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero sizing: the number, the sentence, the squirrel ---------- */
+
+.stage {
+  --n: 48vw;
+  --say: 10.6vw;
+  --squirrel: 66vw;
+}
+
+@media (min-width: 640px) {
+  .stage {
+    --n: min(42vw, 46svh);
+    --say: min(8vw, 9svh);
+    --squirrel: calc(var(--n) * 1.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    --n: min(37vw, 58svh, 46rem);
+    --say: min(5.9vw, 10svh, 8rem);
+    --squirrel: calc(var(--n) * 1.1);
+  }
+}
+
+/* ---------- Rolling digits ----------
+   Geometry comes from Onest's own metrics (cap height 0.707em, ascent 0.970em,
+   descent 0.305em) so the baseline is exactly the bottom edge of each cell and
+   digits can stand on whatever sits below them. */
+
+.roll {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 0.707em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.roll-cell,
+.roll-money,
+.roll-colon {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 0.707em;
+}
+
+/* A small "k" or "m" after the digits, standing on the same baseline. */
+.roll-money[data-unit="k"] {
+  width: 0.29em;
+}
+
+.roll-money[data-unit="m"] {
+  width: 0.42em;
+}
+
+.roll-money > span {
+  position: absolute;
+  bottom: -0.1175em;
+  left: 0.12em;
+  font-size: 0.42em;
+  line-height: 0.9em;
+}
+
+/* On phones the hero squirrel stands right behind the unit, so outline it. */
+@media (max-width: 639px) {
+  .stage .roll-money > span {
+    -webkit-text-stroke: 0.16em var(--bg);
+    paint-order: stroke fill;
+  }
+}
+
+.roll-colon {
+  width: 0.25em;
+}
+
+.roll-colon > span {
+  position: absolute;
+  top: -0.0755em;
+  left: 0;
+  line-height: 0.9em;
+}
+
+.roll-cell {
+  clip-path: inset(-0.025em -0.3em -0.02em -0.3em);
+  transition:
+    width 0.6s var(--ease-settle),
+    opacity 0.25s linear;
+}
+
+.roll-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transition: transform 0.95s cubic-bezier(0.2, 1.16, 0.3, 1);
+}
+
+.roll-strip > span {
+  display: block;
+  height: 0.9em;
+  line-height: 0.9em;
+}
+
+/* ---------- A sleeping squirrel breathes ---------- */
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.022);
+  }
+}
+
+.breathe {
+  transform-origin: 50% 100%;
+  animation: breathe 5.5s ease-in-out infinite;
+}
+
+/* ---------- App tiles ---------- */
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@media (hover: hover) {
+  .app-tile:hover .app-face {
+    animation: wobble 0.26s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-cell,
+  .roll-strip {
+    transition: none;
+  }
+
+  .breathe,
+  .app-tile:hover .app-face {
+    animation: none;
+  }
 }

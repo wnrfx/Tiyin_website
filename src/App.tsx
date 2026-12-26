@@ -1,54 +1,48 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { useState } from 'react';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { InfoSection } from './components/InfoSection';
-import { BackedBySection } from './components/BackedBySection';
-import { UseCasesSection } from './components/UseCasesSection';
-import { InteractiveModal, type ModalTab } from './components/InteractiveModal';
+import { useEffect } from "react";
+import { MotionConfig } from "motion/react";
+import { Assistant } from "@/components/Assistant";
+import { Business } from "@/components/Business";
+import { Day } from "@/components/Day";
+import { Features } from "@/components/Features";
+import { Hero } from "@/components/Hero";
+import { Nav } from "@/components/Nav";
+import { Parents } from "@/components/Parents";
+import { Pricing } from "@/components/Pricing";
+import { Questions } from "@/components/Questions";
+import { Footer, Start } from "@/components/Start";
+import { Subs } from "@/components/Subs";
+import { PageProvider, usePage } from "@/lib/page";
+import { startSmoothScroll } from "@/lib/scroll";
 
 export default function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalTab, setModalTab] = useState<ModalTab>('wallet');
-
-  const openModalWithTab = (tab: ModalTab) => {
-    setModalTab(tab);
-    setModalOpen(true);
-  };
-
-  const handleNavigate = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  useEffect(startSmoothScroll, []);
 
   return (
-    <div id="top" className="flex flex-col bg-[#F5F5F5] overflow-x-hidden">
-      <div className="relative min-h-[100svh] md:h-screen flex flex-col overflow-hidden">
-        <Navbar
-          onOpenWallet={() => openModalWithTab('wallet')}
-          onNavigate={handleNavigate}
-        />
-        <HeroSection onJoinUs={() => openModalWithTab('wallet')} />
-      </div>
+    <MotionConfig reducedMotion="user">
+      <PageProvider>
+        <Nav />
+        <Sections />
+        <Footer />
+      </PageProvider>
+    </MotionConfig>
+  );
+}
 
-      <InfoSection onDiscoverIt={() => openModalWithTab('calculator')} />
+function Sections() {
+  const { short } = usePage();
 
-      <BackedBySection />
-
-      <UseCasesSection onKnowMore={() => openModalWithTab('commerce')} />
-
-      <InteractiveModal
-        key={modalTab}
-        isOpen={modalOpen}
-        initialTab={modalTab}
-        onClose={() => setModalOpen(false)}
-      />
-    </div>
+  return (
+    <main>
+      <Hero />
+      {!short && <Day />}
+      <Assistant />
+      <Subs />
+      <Parents />
+      <Business />
+      {!short && <Features />}
+      <Pricing />
+      {!short && <Questions />}
+      <Start />
+    </main>
   );
 }
