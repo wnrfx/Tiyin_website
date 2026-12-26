@@ -4,16 +4,19 @@ import { Infinity as Unlimited } from "@phosphor-icons/react/dist/csr/Infinity";
 import { Storefront } from "@phosphor-icons/react/dist/csr/Storefront";
 import { Rolling } from "@/components/ui/Rolling";
 import { Jump, Panel, Rise, button } from "@/components/ui/kit";
+import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
 import { plans, type Plan } from "@/lib/plans";
 
 export function Pricing() {
+  const { pricing } = useCopy();
+
   return (
     <Zone id="pricing" tone="white" className="py-20 lg:py-28">
       <div className="wrap">
         <Rise>
           <h2 className="headline max-w-[10em] text-[clamp(2.75rem,5.4vw,5.75rem)]">
-            Start free. Add what you need.
+            {pricing.title}
           </h2>
         </Rise>
 
@@ -25,7 +28,7 @@ export function Pricing() {
 
         <Rise className="mt-14 lg:mt-20">
           <p className="max-w-[23em] text-[clamp(1.75rem,3.3vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.035em]">
-            Fixed rules do the maths. AI does the talking. So your numbers are never a guess.
+            {pricing.principle}
           </p>
         </Rise>
       </div>
@@ -36,6 +39,8 @@ export function Pricing() {
 /** A plan is a ledge, and its main limit stands on it. */
 function Row({ plan }: { plan: Plan }) {
   const { setPlan } = usePage();
+  const { pricing } = useCopy();
+  const words = pricing.plans[plan.id];
   const ref = useRef<HTMLLIElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 85%"] });
@@ -50,22 +55,22 @@ function Row({ plan }: { plan: Plan }) {
       >
         <div className="flex flex-col items-start lg:pb-12">
           <h3 className="text-[clamp(1.875rem,3vw,2.875rem)] font-bold leading-[1.05] tracking-[-0.035em]">
-            {plan.fits}
+            {words.fits}
           </h3>
           <p className="mt-3 text-xl font-semibold">Tiyin {plan.name}</p>
-          <p className="mt-1 text-lg">{plan.cost}</p>
+          <p className="mt-1 text-lg">{plan.id === "free" ? pricing.free : pricing.later}</p>
           <Jump
             to="start"
             focus="email"
             onJump={() => setPlan(plan.id)}
             className={button("md", "mt-9 hidden lg:inline-flex")}
           >
-            {plan.id === "free" ? "Start free" : `Get ${plan.name}`}
+            {plan.id === "free" ? pricing.start : pricing.get(plan.name)}
           </Jump>
         </div>
 
         <ul className="mt-6 space-y-2 text-lg leading-snug md:mt-1 lg:pb-12 lg:text-[1.0625rem] xl:text-[1.1875rem]">
-          {plan.gets.map((line) => (
+          {words.gets.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
@@ -77,13 +82,13 @@ function Row({ plan }: { plan: Plan }) {
             onJump={() => setPlan(plan.id)}
             className={button("md", "mb-7 px-5 min-[360px]:px-6 sm:mb-8 sm:px-7 lg:hidden")}
           >
-            {plan.id === "free" ? "Start free" : `Get ${plan.name}`}
+            {plan.id === "free" ? pricing.start : pricing.get(plan.name)}
           </Jump>
           <motion.p style={{ y }} className="pr-1.5 text-right lg:pr-0 lg:text-left">
             <span className="mb-4 block text-lg font-medium lg:mb-5">
               {typeof plan.stands === "number" && <span className="sr-only">{plan.stands} </span>}
-              {plan.stands === "unlimited" && <span className="sr-only">Unlimited </span>}
-              {plan.caption}
+              {plan.stands === "unlimited" && <span className="sr-only">{pricing.unlimited} </span>}
+              {words.caption}
             </span>
             <span className="-mb-px flex justify-end text-[34vw] sm:text-[10rem] lg:justify-start lg:text-[12.5rem] xl:text-[15.5rem]">
               {typeof plan.stands === "number" && <Rolling value={plan.stands} places={1} />}

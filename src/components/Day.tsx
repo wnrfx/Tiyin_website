@@ -4,14 +4,13 @@ import { Rolling } from "@/components/ui/Rolling";
 import { Swap } from "@/components/ui/Swap";
 import { Mark, Panel, button, ghost } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
+import { useCopy } from "@/lib/i18n";
 import { Zone, type Tone } from "@/lib/page";
 
 type Moment = {
   hour: number;
   minute: number;
-  when: string;
   tone: Tone;
-  says: string;
   alert?: boolean;
 };
 
@@ -19,31 +18,23 @@ const moments: Moment[] = [
   {
     hour: 7,
     minute: 2,
-    when: "in the morning",
     tone: "dawn",
-    says: "You can spend 85k so’m today. Rent and your phone bill are already counted.",
   },
   {
     hour: 12,
     minute: 40,
-    when: "at lunch",
     tone: "noon",
-    says: "Lunch was 35k. I read it in your bank’s SMS and filed it under cafés. You’re at 50k.",
   },
   {
     hour: 4,
     minute: 15,
-    when: "at the market",
     tone: "dusk",
-    says: "The terminal charged you 18k twice, two minutes apart. Want the details ready for your bank?",
     alert: true,
   },
   {
     hour: 9,
     minute: 30,
-    when: "at night",
     tone: "ink",
-    says: "You kept to today’s number. Put 10k towards Samarkand? I’ll open your bank app, and you confirm.",
   },
 ];
 
@@ -52,6 +43,7 @@ export function Day() {
   const [at, setAt] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   const now = moments[at];
+  const { day, alt } = useCopy();
 
   useEffect(() => {
     const items = Array.from(list.current?.children ?? []);
@@ -66,12 +58,12 @@ export function Day() {
   }, []);
 
   return (
-    <Zone id="day" tone={now.tone} label="A day with Tiyin" className="overflow-x-clip">
+    <Zone id="day" tone={now.tone} label={day.label} className="overflow-x-clip">
       <div className="wrap pb-[62vw] sm:pb-[46vw] lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-20 lg:pb-0">
         <div className="contents lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:pt-16">
           <h2 className="headline pt-24 text-[clamp(2.75rem,4.9vw,5.25rem)] lg:pt-0">
-            <span className="block">Your bank sends the texts.</span>
-            <span className="block">Tiyin makes sense of them.</span>
+            <span className="block">{day.title[0]}</span>
+            <span className="block">{day.title[1]}</span>
           </h2>
           <div
             aria-hidden
@@ -87,13 +79,13 @@ export function Day() {
               <Rolling value={now.minute} pad />
             </div>
             <p className="mt-2 text-xl font-semibold lg:mt-5 lg:text-[1.75rem]">
-              <Swap id={now.when}>{now.when}</Swap>
+              <Swap id={String(at)}>{day.moments[at].when}</Swap>
             </p>
           </div>
         </div>
 
         <ol ref={list}>
-          {moments.map((m) => (
+          {moments.map((m, i) => (
             <li
               key={m.hour}
               className="flex items-center py-[8svh] first:pt-6 last:pb-[10svh] lg:min-h-[56svh] lg:py-0 lg:first:min-h-svh lg:first:pt-16 lg:last:min-h-[96svh] lg:last:pb-[12svh]"
@@ -111,11 +103,11 @@ export function Day() {
                     Tiyin
                     <span className="ml-auto font-normal opacity-70">
                       {m.hour}:{String(m.minute).padStart(2, "0")}
-                      <span className="sr-only"> {m.when}</span>
+                      <span className="sr-only"> {day.moments[i].when}</span>
                     </span>
                   </p>
                   <p className="mt-4 text-[1.4375rem] font-medium leading-[1.35] sm:text-[1.6875rem]">
-                    {m.says}
+                    {day.moments[i].says}
                   </p>
                   {m.alert && <Alert />}
                 </Panel>
@@ -129,7 +121,7 @@ export function Day() {
         src={cast.asleep.src}
         width={cast.asleep.width}
         height={cast.asleep.height}
-        alt={cast.asleep.alt}
+        alt={alt.asleep}
         draggable={false}
         className="breathe pointer-events-none absolute bottom-0 right-[4vw] h-auto w-[84vw] select-none sm:w-[62vw] lg:w-[min(41vw,40rem)]"
       />
@@ -138,22 +130,23 @@ export function Day() {
 }
 
 function Alert() {
+  const { day } = useCopy();
   const [answer, setAnswer] = useState<"yes" | "no" | null>(null);
 
   return (
-    <div aria-live="polite" className="mt-5 flex min-h-12 items-center gap-2.5">
+    <div aria-live="polite" className="mt-5 flex min-h-12 flex-wrap items-center gap-2.5">
       {answer === null && (
         <>
           <button type="button" className={button("sm", "h-12")} onClick={() => setAnswer("yes")}>
-            Yes, please
+            {day.yes}
           </button>
           <button type="button" className={ghost()} onClick={() => setAnswer("no")}>
-            It’s fine
+            {day.no}
           </button>
         </>
       )}
-      {answer === "yes" && <p className="font-medium">Ready. The terminal, both times and both amounts are in one message.</p>}
-      {answer === "no" && <p className="font-medium">Okay. I’ll count it as two purchases.</p>}
+      {answer === "yes" && <p className="font-medium">{day.saidYes}</p>}
+      {answer === "no" && <p className="font-medium">{day.saidNo}</p>}
     </div>
   );
 }

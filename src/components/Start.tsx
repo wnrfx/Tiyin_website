@@ -2,13 +2,14 @@ import { useRef, useState, type FormEvent } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Jump, Mark, Rise, button } from "@/components/ui/kit";
 import { cast, coin } from "@/lib/cast";
+import { useCopy } from "@/lib/i18n";
 import { Zone, usePage, type PlanId } from "@/lib/page";
 import { plans } from "@/lib/plans";
-import { som } from "@/lib/som";
 import { cn } from "@/utils/cn";
 
 export function Start() {
   const { short, swept } = usePage();
+  const { start, alt } = useCopy();
   const stage = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end end"] });
@@ -21,21 +22,18 @@ export function Start() {
         <div className="lg:self-center lg:pb-28">
           <Rise>
             <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
-              <span className="block">A tiyin is the smallest coin there is.</span>
-              <span className="block">Start with one.</span>
+              <span className="block">{start.title[0]}</span>
+              <span className="block">{start.title[1]}</span>
             </h2>
             {!short && (
               <p className="mt-7 max-w-[34rem] text-xl lg:text-[1.375rem] lg:leading-normal">
-                In Uzbekistan it’s a hundredth of a som. The word first meant squirrel, from the days
-                when squirrel pelts were money. Small amounts, put away by a squirrel: that’s the
-                whole idea.
+                {start.body}
               </p>
             )}
           </Rise>
           {swept > 0 && (
             <p className="mt-7 max-w-[34rem] text-xl font-semibold lg:text-[1.375rem] lg:leading-normal">
-              You cancelled {som(swept)} so’m a month of pretend subscriptions up there. Want to try it on
-              your real ones?
+              {start.swept(swept)}
             </p>
           )}
           <SignUp />
@@ -46,7 +44,7 @@ export function Start() {
             src={cast.offer.src}
             width={cast.offer.width}
             height={cast.offer.height}
-            alt={cast.offer.alt}
+            alt={alt.offer}
             draggable={false}
             style={{ scale: lean, transformOrigin: "40% 100%" }}
             className="pointer-events-none h-auto w-full max-w-[44rem] select-none"
@@ -59,19 +57,20 @@ export function Start() {
 
 function SignUp() {
   const { plan, setPlan } = usePage();
+  const { start } = useCopy();
   const [email, setEmail] = useState("");
-  const [problem, setProblem] = useState("");
+  const [problem, setProblem] = useState<"missing" | "invalid" | null>(null);
   const [sent, setSent] = useState(false);
   const chosen = plans.find((p) => p.id === plan)!;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const value = email.trim();
-    if (!value) return setProblem("Type your email first.");
+    if (!value) return setProblem("missing");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-      return setProblem("That email looks unfinished. Check the part after the @.");
+      return setProblem("invalid");
     }
-    setProblem("");
+    setProblem(null);
     setSent(true);
   };
 
@@ -87,8 +86,8 @@ function SignUp() {
           transition={{ type: "spring", stiffness: 130, damping: 13 }}
         />
         <p className="text-lg leading-snug">
-          <strong className="block text-xl font-bold">That’s your first one.</strong>
-          We’ll write to {email.trim()} when your Tiyin is ready. One email, and it’s short.
+          <strong className="block text-xl font-bold">{start.doneTitle}</strong>
+          {start.done(email.trim())}
         </p>
       </div>
     );
@@ -97,7 +96,7 @@ function SignUp() {
   return (
     <form onSubmit={submit} noValidate className="mt-9 max-w-[36rem]">
       <label htmlFor="email" className="mb-2.5 block text-lg font-semibold">
-        Your email
+        {start.email}
       </label>
       <div className="flex flex-col gap-3 sm:relative sm:block">
         <input
@@ -107,11 +106,11 @@ function SignUp() {
           autoComplete="email"
           placeholder="you@example.com"
           value={email}
-          aria-invalid={problem !== ""}
+          aria-invalid={problem !== null}
           aria-describedby={problem ? "email-problem" : undefined}
           onChange={(e) => {
             setEmail(e.target.value);
-            if (problem) setProblem("");
+            if (problem) setProblem(null);
           }}
           className={cn(
             "h-16 w-full rounded-full border-2 bg-white px-6 text-xl outline-offset-4 placeholder:text-ink/70 sm:h-[4.5rem] sm:pr-60",
@@ -119,17 +118,17 @@ function SignUp() {
           )}
         />
         <button type="submit" className={button("md", "h-16 sm:absolute sm:right-2 sm:top-2 sm:h-14")}>
-          Get Tiyin {chosen.id === "free" ? "free" : chosen.name}
+          {chosen.id === "free" ? start.submitFree : start.submit(chosen.name)}
         </button>
       </div>
       <div className="mt-3 min-h-7 text-lg">
         {problem ? (
           <p id="email-problem" role="alert" className="font-semibold text-[#8a2408]">
-            {problem}
+            {start[problem]}
           </p>
         ) : (
           <label>
-            Starting on{" "}
+            {start.plan}{" "}
             <select
               value={plan}
               onChange={(e) => setPlan(e.target.value as PlanId)}
@@ -149,40 +148,41 @@ function SignUp() {
 }
 
 const links = [
-  { to: "assistant", label: "Assistant" },
-  { to: "subscriptions", label: "Subscriptions" },
-  { to: "families", label: "Families" },
-  { to: "business", label: "Business" },
-  { to: "features", label: "Features", long: true },
-  { to: "pricing", label: "Pricing" },
-  { to: "questions", label: "Questions", long: true },
-];
+  { to: "assistant" },
+  { to: "subscriptions" },
+  { to: "families" },
+  { to: "business" },
+  { to: "features", long: true },
+  { to: "pricing" },
+  { to: "questions", long: true },
+] as const;
 
 export function Footer() {
   const { short } = usePage();
+  const { nav } = useCopy();
 
   return (
     <Zone id="footer" tone="ink" tag="footer" className="z-10 py-12 lg:py-14">
       <div className="wrap flex flex-col gap-x-16 gap-y-9 lg:flex-row lg:items-center lg:justify-between">
-        <Jump to="top" className="flex items-center gap-2.5 self-start" aria-label="Tiyin, back to the top">
+        <Jump to="top" className="flex items-center gap-2.5 self-start" aria-label={nav.top}>
           <Mark />
           <span className="headline -mt-1 text-[1.75rem]">tiyin</span>
         </Jump>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-1">
+        <nav aria-label={nav.footer} className="flex flex-wrap gap-x-7 gap-y-1">
           {links
-            .filter((l) => !(short && l.long))
+            .filter((l) => !(short && "long" in l))
             .map((l) => (
               <Jump
                 key={l.to}
                 to={l.to}
                 className="inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-8 transition-[text-decoration-color] hover:decoration-current"
               >
-                {l.label}
+                {nav.links[l.to]}
               </Jump>
             ))}
         </nav>
         <p className="max-w-[24rem] text-base leading-snug text-white/80">
-          Tiyin is a finance assistant, not a bank or a financial adviser. © {new Date().getFullYear()} Tiyin
+          {nav.legal} © {new Date().getFullYear()} Tiyin
         </p>
       </div>
     </Zone>

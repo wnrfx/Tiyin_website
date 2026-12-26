@@ -6,81 +6,58 @@ import { Rolling } from "@/components/ui/Rolling";
 import { Swap } from "@/components/ui/Swap";
 import { Jump, button } from "@/components/ui/kit";
 import { cast, type Squirrel } from "@/lib/cast";
+import { useCopy } from "@/lib/i18n";
 import { Zone, usePage, type Tone } from "@/lib/page";
+import type { Copy } from "@/locales/en";
 import { cn } from "@/utils/cn";
 
 type Person = {
-  id: string;
-  label: string;
+  id: keyof Copy["hero"]["people"];
   tone: Tone;
   who: Squirrel;
   /** Where the squirrel stands: distance from the right edge on phones, tuck behind the number on desktop. */
   phone: string;
   desk: string;
-  before: string;
   number: number;
   unit: "k" | "m";
-  after: string;
-  long: string;
-  brief: string;
 };
 
 const people: Person[] = [
   {
     id: "me",
-    label: "Just me",
     tone: "sky",
     who: cast.everyone,
     phone: "-5vw",
     desk: "-0.08em",
-    before: "You can spend",
     number: 85,
     unit: "k",
-    after: "so’m today.",
-    long: "Tiyin is an AI finance assistant. It sorts your spending from bank messages, counts the bills ahead, and tells you what’s left.",
-    brief: "An AI finance assistant that sorts your spending and tells you what’s left.",
   },
   {
     id: "parent",
-    label: "My family",
     tone: "leaf",
     who: cast.parent,
     phone: "-3vw",
     desk: "0.02em",
-    before: "Madina has",
     number: 40,
     unit: "k",
-    after: "so’m this week.",
-    long: "Set daily or weekly limits, see where your children’s money goes, and send them more from the family chat. Up to five people.",
-    brief: "Limits, spending and pocket money for up to five people.",
   },
   {
     id: "subs",
-    label: "Too many subscriptions",
     tone: "ink",
     who: cast.subs,
     phone: "2vw",
     desk: "-0.04em",
-    before: "You’re losing",
     number: 96,
     unit: "k",
-    after: "so’m a month.",
-    long: "Trials that ended, prices that crept up, charges that came twice. Tiyin finds them and helps you cancel the ones you pick.",
-    brief: "Tiyin finds the subscriptions you forgot and helps you cancel them.",
   },
   {
     id: "business",
-    label: "My café or shop",
     tone: "sun",
     who: cast.offer,
     phone: "-12vw",
     desk: "0.02em",
-    before: "Your café made",
     number: 14,
     unit: "m",
-    after: "so’m this week.",
-    long: "That’s after purchases, rent and tax. Tiyin keeps your profit and loss, your tax calendar and a report for your accountant.",
-    brief: "Profit after purchases, rent and tax, kept up to date.",
   },
 ];
 
@@ -88,6 +65,8 @@ export function Hero() {
   const { short, setShort } = usePage();
   const [at, setAt] = useState(0);
   const person = people[at];
+  const { hero, units } = useCopy();
+  const words = hero.people[person.id];
 
   const field = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -99,21 +78,21 @@ export function Hero() {
       <Zone
         id="top"
         tone={person.tone}
-        label="Introduction"
+        label={hero.label}
         className="flex flex-1 flex-col justify-end overflow-x-clip"
       >
         <div ref={field} className="wrap relative pt-[5.5rem] sm:pt-24">
           <h1>
             <span className="sr-only" aria-live="polite">
-              {person.before} {person.number}
-              {person.unit} {person.after}
+              {words.before} {person.number}
+              {units[person.unit]} {words.after}
             </span>
             <span
               aria-hidden
               className="headline relative z-10 mb-[24vw] block sm:mb-[0.3em]"
               style={{ fontSize: "var(--say)" }}
             >
-              <Swap id={person.id}>{person.before}</Swap>
+              <Swap id={person.id}>{words.before}</Swap>
             </span>
             <span
               aria-hidden
@@ -141,7 +120,7 @@ export function Hero() {
       <Zone id="ask" tone="white" tag="div" className="z-10">
         <div className="wrap grid gap-x-16 gap-y-5 pb-10 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-y-6 lg:pb-12 lg:pt-6">
           <p aria-hidden className="headline" style={{ fontSize: "var(--say)" }}>
-            <Swap id={person.id}>{person.after}</Swap>
+            <Swap id={person.id}>{words.after}</Swap>
           </p>
 
           <div className="lg:row-span-2 lg:pt-[1.1rem]">
@@ -155,19 +134,19 @@ export function Hero() {
                     i === at ? "opacity-100 delay-150" : "invisible opacity-0",
                   )}
                 >
-                  {short ? p.brief : p.long}
+                  {short ? hero.people[p.id].brief : hero.people[p.id].long}
                 </p>
               ))}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-7 lg:mt-6">
               <Jump to="start" focus="email" className={button("md", "px-6 text-[1.0625rem] sm:px-7 sm:text-lg")}>
-                Get Tiyin free
+                {hero.cta}
               </Jump>
               <Jump
                 to={short ? "assistant" : "day"}
                 className="group inline-flex min-h-11 items-center gap-1.5 text-[1.0625rem] font-semibold underline decoration-2 underline-offset-8 sm:text-lg"
               >
-                See how it works
+                {hero.how}
                 <ArrowDown
                   weight="bold"
                   className="size-5 transition-transform duration-300 ease-pop group-hover:translate-y-1"
@@ -177,7 +156,7 @@ export function Hero() {
           </div>
 
           <fieldset className="self-end">
-            <legend className="mb-3 text-lg font-semibold">Who’s asking?</legend>
+            <legend className="mb-3 text-lg font-semibold">{hero.who}</legend>
             <div className="flex flex-wrap gap-2.5">
               {people.map((p, i) => (
                 <label
@@ -196,7 +175,7 @@ export function Hero() {
                     onChange={() => setAt(i)}
                     className="sr-only"
                   />
-                  {p.label}
+                  {hero.people[p.id].label}
                 </label>
               ))}
             </div>
@@ -205,7 +184,7 @@ export function Hero() {
               onClick={() => setShort(!short)}
               className="mt-5 min-h-11 text-left font-medium underline decoration-2 underline-offset-8 lg:hidden"
             >
-              {short ? "Show me the full version" : "In a hurry? Get the short version"}
+              {short ? hero.full : hero.hurry}
             </button>
           </fieldset>
         </div>

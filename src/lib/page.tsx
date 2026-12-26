@@ -9,9 +9,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { flushSync } from "react-dom";
 import { cn } from "@/utils/cn";
-import { jumpTo } from "@/lib/scroll";
+import { useCopy } from "@/lib/i18n";
+import { keepPlace } from "@/lib/scroll";
 
 const ink = "#0d2b34";
 
@@ -51,14 +51,8 @@ const PageContext = createContext<PageState | null>(null);
 const StageContext = createContext<Stage | null>(null);
 const NavToneContext = createContext<Tone>("sky");
 
-/** Where to land if the section you were reading is hidden by the short version. */
-const nextAfter: Record<string, string> = {
-  day: "assistant",
-  features: "pricing",
-  questions: "start",
-};
-
 export function PageProvider({ children }: { children: ReactNode }) {
+  const { nav } = useCopy();
   const [short, setShortState] = useState(false);
   const [note, setNote] = useState("");
   const noteTimer = useRef(0);
@@ -75,31 +69,18 @@ export function PageProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  /* Changing the length of the page shouldn't lose your place, so hold on to
-     whatever section is in the middle of the screen. */
-  const setShort = useCallback((next: boolean) => {
-    const screens = () => Math.round(document.documentElement.scrollHeight / window.innerHeight);
-    const was = screens();
-    const middle = window.innerHeight / 2;
-    const reading = Array.from(document.querySelectorAll<HTMLElement>("[data-zone]")).find((zone) => {
-      const box = zone.getBoundingClientRect();
-      return box.top <= middle && box.bottom > middle;
-    });
-    const before = reading?.getBoundingClientRect().top ?? 0;
+  const setShort = useCallback(
+    (next: boolean) => {
+      const screens = () => Math.round(document.documentElement.scrollHeight / window.innerHeight);
+      const was = screens();
+      keepPlace(() => setShortState(next));
 
-    flushSync(() => setShortState(next));
-
-    setNote(next ? `${was} screens down to ${screens()}` : `Back to all ${screens()} screens`);
-    window.clearTimeout(noteTimer.current);
-    noteTimer.current = window.setTimeout(() => setNote(""), 3600);
-
-    if (window.scrollY === 0 || !reading) return;
-
-    const kept = reading.isConnected ? reading : document.getElementById(nextAfter[reading.id] ?? "top");
-    if (!kept) return;
-    const shift = kept.getBoundingClientRect().top - (reading.isConnected ? before : 0);
-    if (Math.abs(shift) > 1) jumpTo(window.scrollY + shift);
-  }, []);
+      setNote(next ? nav.shorter(was, screens()) : nav.longer(screens()));
+      window.clearTimeout(noteTimer.current);
+      noteTimer.current = window.setTimeout(() => setNote(""), 3600);
+    },
+    [nav],
+  );
 
   useEffect(() => () => window.clearTimeout(noteTimer.current), []);
 

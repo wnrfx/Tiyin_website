@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { useCopy } from "@/lib/i18n";
 import { cn } from "@/utils/cn";
 
 /* Advance widths of Onest at weight 800, in em, read from the font file. */
@@ -36,6 +37,7 @@ type RollingProps = {
 
 /** An odometer. Purely visual: pair it with real text for screen readers. */
 export function Rolling({ value, from, places = 2, pad, unit, className }: RollingProps) {
+  const { units } = useCopy();
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(reduce ? value : (from ?? value));
 
@@ -52,8 +54,8 @@ export function Rolling({ value, from, places = 2, pad, unit, className }: Rolli
         <Slot key={slots.length - i} char={c} delay={i * 55} />
       ))}
       {unit && (
-        <span className="roll-money" data-unit={unit}>
-          <span>{unit}</span>
+        <span className="roll-money">
+          <span>{units[unit]}</span>
         </span>
       )}
     </span>

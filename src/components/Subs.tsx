@@ -17,14 +17,16 @@ import { Perch } from "@/components/ui/Perch";
 import { Rolling } from "@/components/ui/Rolling";
 import { Rise, button, ghost } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
+import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
-import { som } from "@/lib/som";
 import { cn } from "@/utils/cn";
 
 type App = {
+  /** A brand, or a key into the translated names. */
   name: string;
   price: number;
-  status: string;
+  /** The day it is charged, or what looks wrong. */
+  status: number | "price" | "trial" | "twice";
   /** Something looks wrong with this one. */
   flagged?: boolean;
   Icon: Icon;
@@ -42,24 +44,24 @@ const ink = "#0d2b34";
 
 /* Example prices, in thousands of so’m. Flagged ones add up to 96k, the number in the hero. */
 const apps: App[] = [
-  { name: "Spotify", price: 30, status: "due on the 3rd", Icon: MusicNotes, tile: marigold, glyph: ink },
-  { name: "Extra TV", price: 22, status: "price went up", flagged: true, Icon: Television, tile: cream, glyph: ink },
-  { name: "Storage", price: 12, status: "due on the 9th", Icon: Cloud, tile: pink, glyph: ink },
-  { name: "Workouts", price: 19, status: "trial ended", flagged: true, Icon: Barbell, tile: moss, glyph: ink },
-  { name: "Languages", price: 28, status: "due on the 14th", Icon: Translate, tile: sky, glyph: ink },
-  { name: "Filters", price: 14, status: "trial ended", flagged: true, Icon: Camera, tile: coral, glyph: ink },
-  { name: "Calm sounds", price: 11, status: "charged twice", flagged: true, Icon: FlowerLotus, tile: pink, glyph: ink },
-  { name: "Yandex Plus", price: 35, status: "due on the 18th", Icon: FilmSlate, tile: coral, glyph: ink },
-  { name: "VPN", price: 13, status: "price went up", flagged: true, Icon: ShieldCheck, tile: sky, glyph: ink },
-  { name: "PS Plus", price: 90, status: "due on the 21st", Icon: GameController, tile: cream, glyph: ink },
-  { name: "Meal plans", price: 17, status: "trial ended", flagged: true, Icon: CookingPot, tile: marigold, glyph: ink },
-  { name: "Uzum", price: 25, status: "due on the 27th", Icon: ShoppingBag, tile: moss, glyph: ink },
+  { name: "Spotify", price: 30, status: 3, Icon: MusicNotes, tile: marigold, glyph: ink },
+  { name: "tv", price: 22, status: "price", flagged: true, Icon: Television, tile: cream, glyph: ink },
+  { name: "storage", price: 12, status: 9, Icon: Cloud, tile: pink, glyph: ink },
+  { name: "workouts", price: 19, status: "trial", flagged: true, Icon: Barbell, tile: moss, glyph: ink },
+  { name: "languages", price: 28, status: 14, Icon: Translate, tile: sky, glyph: ink },
+  { name: "filters", price: 14, status: "trial", flagged: true, Icon: Camera, tile: coral, glyph: ink },
+  { name: "calm", price: 11, status: "twice", flagged: true, Icon: FlowerLotus, tile: pink, glyph: ink },
+  { name: "Yandex Plus", price: 35, status: 18, Icon: FilmSlate, tile: coral, glyph: ink },
+  { name: "vpn", price: 13, status: "price", flagged: true, Icon: ShieldCheck, tile: sky, glyph: ink },
+  { name: "PS Plus", price: 90, status: 21, Icon: GameController, tile: cream, glyph: ink },
+  { name: "meals", price: 17, status: "trial", flagged: true, Icon: CookingPot, tile: marigold, glyph: ink },
+  { name: "Uzum", price: 25, status: 27, Icon: ShoppingBag, tile: moss, glyph: ink },
 ];
 
 const everything = apps.reduce((sum, a) => sum + a.price, 0);
-const words = ["none", "one", "two", "three", "four", "five", "six"];
 
 export function Subs() {
+  const { subs, money, sums } = useCopy();
   const { short, setSwept } = usePage();
   const [gone, setGone] = useState<string[]>([]);
   const timers = useRef<number[]>([]);
@@ -93,12 +95,11 @@ export function Subs() {
         <div className="relative">
           <Rise className="max-w-[52rem] lg:pb-24 lg:pr-24">
             <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
-              You’re paying for apps you forgot about.
+              {subs.title}
             </h2>
             {!short && (
               <p className="mt-7 max-w-[36rem] text-xl lg:max-w-[30rem] lg:text-[1.375rem] lg:leading-normal xl:max-w-[36rem]">
-                Tiyin finds subscriptions in your bank messages, reminds you before each monthly or
-                yearly charge, and flags the odd ones. Tap one to cancel it, or sweep them all.
+                {subs.body}
               </p>
             )}
           </Rise>
@@ -111,25 +112,25 @@ export function Subs() {
 
         <div className="grid gap-x-14 gap-y-10 overflow-hidden rounded-[2rem] bg-slate p-5 min-[360px]:p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_19.5rem] lg:rounded-[2.5rem] lg:p-12">
           <div className="lg:order-2 lg:self-center">
-            <p className="font-semibold">Every month, in this example</p>
-            <p className="mt-5 flex text-[7.5rem] lg:text-[9.5rem]">
-              <span className="sr-only">{som(total)} so’m</span>
+            <p className="font-semibold">{subs.every}</p>
+            <p className="mt-5 flex text-[7.5rem] wordy:text-[6.25rem] lg:text-[9.5rem] lg:wordy:text-[7.25rem]">
+              <span className="sr-only">{money(total)} {sums}</span>
               <Rolling value={total} places={3} unit="k" />
             </p>
             <p aria-live="polite" className="mt-6 min-h-[3.4rem] max-w-[22rem] leading-snug">
               {saved === 0
-                ? "Half of these have a surprise in them."
-                : `You’d keep ${som(saved)} so’m a month. That’s ${som(saved * 12)} a year.`}
+                ? subs.surprise
+                : subs.keep(saved)}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {flagged.length > 0 && (
                 <button type="button" onClick={sweep} className={button("md", "h-auto min-h-14 max-w-full shrink bg-sun px-6 py-3 leading-tight text-ink")}>
-                  Sweep the {words[flagged.length]} it flagged
+                  {subs.sweep(flagged.length)}
                 </button>
               )}
               {saved > 0 && (
                 <button type="button" onClick={restore} className={ghost("h-14 px-6")}>
-                  Put them back
+                  {subs.restore}
                 </button>
               )}
             </div>
@@ -180,11 +181,15 @@ export function Subs() {
 }
 
 function Tile({ app, onCancel }: { app: App; onCancel: () => void }) {
+  const { subs, money } = useCopy();
+  const name = (subs.apps as Record<string, string>)[app.name] ?? app.name;
+  const status = typeof app.status === "number" ? subs.due(app.status) : subs[app.status];
+
   return (
     <button
       type="button"
       onClick={onCancel}
-      aria-label={`Cancel ${app.name}, ${som(app.price)} so’m a month, ${app.status}`}
+      aria-label={subs.cancelLabel(name, app.price, status)}
       className="app-tile group block w-full rounded-2xl text-center leading-tight active:scale-95"
     >
       <span className="app-face relative mx-auto block aspect-square w-full max-w-[6.25rem]">
@@ -197,17 +202,17 @@ function Tile({ app, onCancel }: { app: App; onCancel: () => void }) {
         >
           <app.Icon weight="fill" className="h-1/2 w-1/2" />
         </span>
-        <span className="absolute -right-2.5 -top-2.5 rounded-full border-4 border-slate bg-white px-2 py-0.5 text-[0.9375rem] font-bold text-ink">
-          {som(app.price)}
+        <span className="absolute -right-2.5 -top-2.5 rounded-full border-4 border-slate bg-white whitespace-nowrap px-2 py-0.5 text-[0.9375rem] wordy:text-[0.8125rem] font-bold text-ink">
+          {money(app.price)}
         </span>
       </span>
-      <span className="mt-3 block text-base font-semibold">{app.name}</span>
+      <span className="mt-3 block text-base font-semibold">{name}</span>
       <span className="mt-1 grid text-[0.9375rem] text-white/75">
         <span className="transition-opacity [grid-area:1/1] group-hover:opacity-0 group-focus-visible:opacity-0">
-          {app.status}
+          {status}
         </span>
         <span className="opacity-0 transition-opacity [grid-area:1/1] group-hover:opacity-100 group-focus-visible:opacity-100">
-          Cancel
+          {subs.cancel}
         </span>
       </span>
     </button>

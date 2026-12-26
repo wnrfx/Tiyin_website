@@ -11,6 +11,7 @@ import { Pricing } from "@/components/Pricing";
 import { Questions } from "@/components/Questions";
 import { Footer, Start } from "@/components/Start";
 import { Subs } from "@/components/Subs";
+import { LanguageProvider, useLanguage } from "@/lib/i18n";
 import { PageProvider, usePage } from "@/lib/page";
 import { startSmoothScroll } from "@/lib/scroll";
 
@@ -19,23 +20,27 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <PageProvider>
-        <Nav />
-        <Sections />
-        <Footer />
-      </PageProvider>
+      <LanguageProvider>
+        <PageProvider>
+          <Nav />
+          <Sections />
+          <Footer />
+        </PageProvider>
+      </LanguageProvider>
     </MotionConfig>
   );
 }
 
 function Sections() {
   const { short } = usePage();
+  const { lang } = useLanguage();
 
   return (
     <main>
       <Hero />
       {!short && <Day />}
-      <Assistant />
+      {/* The chat so far is already written in one language, so a new language starts it over. */}
+      <Assistant key={lang} />
       <Subs />
       <Parents />
       <Business />

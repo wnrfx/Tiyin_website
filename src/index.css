@@ -8,6 +8,18 @@
   font-display: block;
 }
 
+@font-face {
+  font-family: "Onest";
+  src: url("./assets/fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0301, U+0401-040C, U+040E-044F, U+0451-045C, U+045E-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Russian and Uzbek write units out as words ("тыс.", "ming"), so big numbers need more room. */
+@custom-variant wordy (html:not([lang="en"]) &);
+
 @theme {
   --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
 
@@ -118,6 +130,25 @@
   }
 }
 
+html:not([lang="en"]) .stage {
+  --n: 41vw;
+  --say: 9.4vw;
+}
+
+@media (min-width: 640px) {
+  html:not([lang="en"]) .stage {
+    --n: min(36vw, 44svh);
+    --say: min(7vw, 8.4svh);
+  }
+}
+
+@media (min-width: 1024px) {
+  html:not([lang="en"]) .stage {
+    --n: min(31vw, 54svh, 40rem);
+    --say: min(5vw, 9svh, 7rem);
+  }
+}
+
 /* ---------- Rolling digits ----------
    Geometry comes from Onest's own metrics (cap height 0.707em, ascent 0.970em,
    descent 0.305em) so the baseline is exactly the bottom edge of each cell and
@@ -133,7 +164,6 @@
 }
 
 .roll-cell,
-.roll-money,
 .roll-colon {
   position: relative;
   display: block;
@@ -141,21 +171,29 @@
   height: 0.707em;
 }
 
-/* A small "k" or "m" after the digits, standing on the same baseline. */
-.roll-money[data-unit="k"] {
-  width: 0.29em;
-}
-
-.roll-money[data-unit="m"] {
-  width: 0.42em;
+/* A small unit after the digits, standing on the same baseline. */
+.roll-money {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  height: 0.707em;
 }
 
 .roll-money > span {
-  position: absolute;
-  bottom: -0.1175em;
-  left: 0.12em;
+  margin-bottom: -0.1175em;
+  margin-left: 0.12em;
   font-size: 0.42em;
   line-height: 0.9em;
+  white-space: nowrap;
+}
+
+html:not([lang="en"]) .roll-money > span {
+  font-size: 0.25em;
+}
+
+/* The hero's ledge would cut the tail off the "g" in "ming", so lift it. */
+html[lang="uz"] .stage .roll-money > span {
+  margin-bottom: 0.1em;
 }
 
 /* On phones the hero squirrel stands right behind the unit, so outline it. */

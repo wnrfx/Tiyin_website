@@ -1,4 +1,5 @@
 import Lenis from "lenis";
+import { flushSync } from "react-dom";
 
 let lenis: Lenis | null = null;
 
@@ -28,6 +29,33 @@ export function jumpTo(y: number) {
   } else {
     window.scrollTo(0, y);
   }
+}
+
+/** Where to land if the section you were reading is hidden by the short version. */
+const nextAfter: Record<string, string> = {
+  day: "assistant",
+  features: "pricing",
+  questions: "start",
+};
+
+/** Change the page without losing your place: hold on to whatever section is in the middle of the screen. */
+export function keepPlace(change: () => void) {
+  const middle = window.innerHeight / 2;
+  const reading = Array.from(document.querySelectorAll<HTMLElement>("[data-zone]")).find((zone) => {
+    const box = zone.getBoundingClientRect();
+    return box.top <= middle && box.bottom > middle;
+  });
+  const before = reading?.getBoundingClientRect().top ?? 0;
+
+  flushSync(change);
+
+  if (window.scrollY === 0 || !reading) return;
+
+  const same = document.getElementById(reading.id);
+  const kept = same ?? document.getElementById(nextAfter[reading.id] ?? "top");
+  if (!kept) return;
+  const shift = kept.getBoundingClientRect().top - (same ? before : 0);
+  if (Math.abs(shift) > 1) jumpTo(window.scrollY + shift);
 }
 
 /** Glide to a section, then hand keyboard focus over to it. */

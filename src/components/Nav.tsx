@@ -2,22 +2,24 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Jump, Mark, Switch, button } from "@/components/ui/kit";
 import { coin } from "@/lib/cast";
+import { languages, useCopy, useLanguage, type Lang } from "@/lib/i18n";
 import { useNavTone, usePage } from "@/lib/page";
 import { holdScroll } from "@/lib/scroll";
 
 const links = [
-  { to: "assistant", label: "Assistant" },
-  { to: "features", label: "Features", long: true },
-  { to: "pricing", label: "Pricing" },
-  { to: "questions", label: "Questions", long: true },
-];
+  { to: "assistant" },
+  { to: "features", long: true },
+  { to: "pricing" },
+  { to: "questions", long: true },
+] as const;
 
 export function Nav() {
+  const { nav } = useCopy();
   const { short, setShort, note } = usePage();
   const tone = useNavTone();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const shown = links.filter((l) => !(short && l.long));
+  const shown = links.filter((l) => !(short && "long" in l));
   const colours = { "--bg": tone.bg, "--fg": tone.fg } as React.CSSProperties;
 
   /* Phone browser bars and overscroll take the colour of the current section too. */
@@ -58,32 +60,33 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50 bg-bg text-fg transition-colors duration-500 before:absolute before:inset-x-0 before:-top-3 before:h-3.5 before:bg-inherit"
     >
       <div className="wrap flex h-16 items-center gap-6 lg:h-[4.5rem]">
-        <Jump to="top" className="flex items-center gap-2.5" aria-label="Tiyin, back to the top">
+        <Jump to="top" className="flex items-center gap-2.5" aria-label={nav.top}>
           <Mark />
           <span className="headline -mt-1 text-[1.75rem]">tiyin</span>
         </Jump>
 
-        <nav aria-label="Main" className="ml-6 hidden gap-8 text-[1.0625rem] font-medium lg:flex">
+        <nav aria-label={nav.main} className="ml-6 hidden gap-8 text-[1.0625rem] font-medium lg:flex">
           {shown.map((l) => (
             <Jump
               key={l.to}
               to={l.to}
               className="underline decoration-transparent decoration-2 underline-offset-8 transition-[text-decoration-color] hover:decoration-current"
             >
-              {l.label}
+              {nav.links[l.to]}
             </Jump>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:gap-7">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:gap-7">
           <Switch
-            label="Short version"
+            label={nav.short}
             checked={short}
             onChange={setShort}
             className="hidden text-[1.0625rem] lg:flex"
           />
-          <Jump to="start" focus="email" className={button("sm")}>
-            Get Tiyin
+          <LanguagePicker />
+          <Jump to="start" focus="email" className={button("sm", "max-sm:px-4")}>
+            {nav.cta}
           </Jump>
           <button
             ref={toggle}
@@ -93,7 +96,7 @@ export function Nav() {
             onClick={() => setOpen(!open)}
             className="-mr-2 grid size-11 place-items-center rounded-full -outline-offset-1 lg:hidden"
           >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <span className="sr-only">{open ? nav.close : nav.open}</span>
             <span aria-hidden className="relative block h-3.5 w-6">
               <span
                 className={`absolute left-0 top-0 h-[3px] w-6 rounded-full bg-fg transition-transform duration-300 ease-settle ${open ? "translate-y-[5.5px] rotate-45" : ""}`}
@@ -135,7 +138,7 @@ export function Nav() {
             transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
             className="absolute inset-x-0 top-full z-10 h-[calc(100dvh-4rem)] overflow-y-auto bg-bg lg:hidden"
           >
-            <nav aria-label="Menu" className="wrap flex min-h-full flex-col pb-10 pt-8">
+            <nav aria-label={nav.menu} className="wrap flex min-h-full flex-col pb-10 pt-8">
               {shown.map((l) => (
                 <Jump
                   key={l.to}
@@ -143,15 +146,15 @@ export function Nav() {
                   onJump={() => setOpen(false)}
                   className="headline py-3 text-[2.75rem]"
                 >
-                  {l.label}
+                  {nav.links[l.to]}
                 </Jump>
               ))}
               <div className="mt-auto pt-10">
                 <p className="max-w-[22rem]">
-                  Not in the mood to read? The short version keeps the key lines and the demos.
+                  {nav.hint}
                 </p>
                 <Switch
-                  label="Short version"
+                  label={nav.short}
                   checked={short}
                   onChange={(next) => {
                     setOpen(false);
@@ -165,6 +168,26 @@ export function Nav() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** A native select, so phones show their own picker. */
+function LanguagePicker() {
+  const { lang, setLang, t } = useLanguage();
+
+  return (
+    <select
+      aria-label={t.nav.language}
+      value={lang}
+      onChange={(e) => setLang(e.target.value as Lang)}
+      className="h-10 rounded-full border-2 border-fg bg-transparent px-2 text-base font-semibold sm:px-3"
+    >
+      {languages.map((l) => (
+        <option key={l.id} value={l.id} lang={l.id} aria-label={l.name} className="bg-white text-ink">
+          {l.short}
+        </option>
+      ))}
+    </select>
   );
 }
 

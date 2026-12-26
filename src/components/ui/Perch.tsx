@@ -8,6 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { useCopy } from "@/lib/i18n";
 import type { Squirrel } from "@/lib/cast";
 import { cn } from "@/utils/cn";
 
@@ -28,6 +29,7 @@ type PerchProps = {
  * nothing shows below it, so characters can duck out of sight and swap places.
  */
 export function Perch({ who, className, y, still = false }: PerchProps) {
+  const { alt } = useCopy();
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 60%"] });
@@ -47,7 +49,7 @@ export function Perch({ who, className, y, still = false }: PerchProps) {
             src={who.src}
             width={who.width}
             height={who.height}
-            alt={who.alt}
+            alt={alt[who.id]}
             draggable={false}
             className="h-full w-auto max-w-none"
             style={{ transformOrigin: "50% 100%" }}

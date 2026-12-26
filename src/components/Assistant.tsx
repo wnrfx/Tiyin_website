@@ -9,43 +9,39 @@ import { Perch } from "@/components/ui/Perch";
 import { Rolling } from "@/components/ui/Rolling";
 import { Panel, Rise, button, ghost } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
+import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
 import { cn } from "@/utils/cn";
 
 type Item = {
   id: "bazaar" | "taxi" | "loan" | "goal";
-  name: string;
   /** Thousands of so’m. */
   price: number;
   Icon: Icon;
-  /** Shown on the button once it has been dealt with. */
-  done: string;
 };
 
 const items: Item[] = [
-  { id: "bazaar", name: "Bazaar", price: 30, Icon: Basket, done: "Noted" },
-  { id: "taxi", name: "Taxi", price: 14, Icon: Taxi, done: "From SMS" },
-  { id: "loan", name: "Lent to Aziz", price: 20, Icon: Handshake, done: "Tracked" },
-  { id: "goal", name: "Headphones", price: 640, Icon: Headphones, done: "A goal" },
+  { id: "bazaar", price: 30, Icon: Basket },
+  { id: "taxi", price: 14, Icon: Taxi },
+  { id: "loan", price: 20, Icon: Handshake },
+  { id: "goal", price: 640, Icon: Headphones },
 ];
 
 const START = 85;
 
 type Message = { id: number; mine: boolean; text: string; deciding?: Item };
 
-const opening: Message[] = [
-  { id: 0, mine: false, text: "Morning. Rent and phone are counted." },
-  { id: 1, mine: true, text: "so how much have i got?" },
-  { id: 2, mine: false, text: `${START}k so’m today. Tell me what you spend in cash.` },
-];
+const OPENING = 3;
 
 export function Assistant() {
   const { short } = usePage();
+  const { assistant: say, money, sums } = useCopy();
+  const opening: Message[] = say.opening.map((text, id) => ({ id, mine: id === 1, text }));
   const [left, setLeft] = useState(START);
   const [log, setLog] = useState<Message[]>(opening);
   const [kept, setKept] = useState<Item[]>([]);
   const [settled, setSettled] = useState<string[]>([]);
-  const nextId = useRef(opening.length);
+  const nextId = useRef(OPENING);
 
   const chat = (mine: string, reply: string, deciding?: Item) => {
     const id = nextId.current;
@@ -64,38 +60,38 @@ export function Assistant() {
   const tell = (item: Item) => {
     const after = left - item.price;
     if (item.id === "goal") {
-      chat("i want headphones, 640k", "Make it a goal? At 80k a week you’d have them in eight weeks.", item);
+      chat(say.goalAsk, say.goalReply, item);
       return;
     }
     settle(item);
     if (item.id === "taxi") {
-      chat("taxi was 14k", `Got it already, from your bank’s SMS. It’s under transport, so you’re still at ${left}k.`);
+      chat(say.taxiAsk, say.taxiReply(money(left)));
     } else if (item.id === "bazaar") {
       setLeft(after);
-      chat("bazaar, tomatoes and bread, 30k", `Noted under groceries. That leaves ${after}k.`);
+      chat(say.bazaarAsk, say.bazaarReply(money(after)));
     } else {
       setLeft(after);
       setKept((k) => [...k, item]);
-      chat("lent aziz 20k", `I’ll keep track of it. That leaves ${after}k.`);
+      chat(say.loanAsk, say.loanReply(money(after)));
     }
   };
 
   const save = (item: Item) => {
     settle(item);
     setKept((k) => [...k, item]);
-    chat("yes, make it a goal", "Done. I’ll remind you every week, and you can round up your change to get there sooner.");
+    chat(say.goalYesAsk, say.goalYesReply);
   };
 
-  const skip = () => chat("not now", "Okay. Nothing changes.");
+  const skip = () => chat(say.goalNoAsk, say.goalNoReply);
 
   const clear = (item: Item) => {
     setKept((k) => k.filter((x) => x.id !== item.id));
     if (item.id === "loan") {
       setLeft(left + item.price);
-      chat("aziz paid me back", `Closed. You’re at ${left + item.price}k.`);
+      chat(say.paidAsk, say.paidReply(money(left + item.price)));
     } else {
       setSettled((s) => s.filter((id) => id !== item.id));
-      chat("drop the headphones", "Dropped. No more reminders about them.");
+      chat(say.goalDropAsk, say.goalDropReply);
     }
   };
 
@@ -111,18 +107,13 @@ export function Assistant() {
       <div className="wrap grid gap-x-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
         <Rise className="lg:order-2">
           <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
-            <span className="block">Say what you spent.</span>
-            <span className="block">It does the sorting.</span>
+            <span className="block">{say.title[0]}</span>
+            <span className="block">{say.title[1]}</span>
           </h2>
           {!short && (
             <div className="mt-7 max-w-[34rem] space-y-4 text-xl lg:text-[1.375rem] lg:leading-normal">
-              <p>
-                Card payments sort themselves from your bank’s SMS and push messages: metro and taxi,
-                cafés, games, subscriptions. For cash at the bazaar, tell Tiyin by voice or text.
-              </p>
-              <p>
-                It also remembers who owes you, and turns the things you want into savings goals.
-              </p>
+              <p>{say.body[0]}</p>
+              <p>{say.body[1]}</p>
             </div>
           )}
         </Rise>
@@ -137,9 +128,9 @@ export function Assistant() {
           <Panel className="rounded-[2rem] p-5 sm:p-8">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-5 sm:gap-8">
               <div>
-                <p className="font-semibold">Yours today</p>
-                <p className="mt-4 flex text-[6.25rem] sm:text-[8.5rem]">
-                  <span className="sr-only">{left}k so’m</span>
+                <p className="font-semibold">{say.today}</p>
+                <p className="mt-4 flex text-[6.25rem] wordy:text-[4.75rem] sm:text-[8.5rem] sm:wordy:text-[7rem]">
+                  <span className="sr-only">{money(left)} {sums}</span>
                   <Rolling value={left} unit="k" />
                 </p>
               </div>
@@ -148,7 +139,7 @@ export function Assistant() {
 
             <div
               role="log"
-              aria-label="Chat with Tiyin"
+              aria-label={say.chat}
               className="mt-5 flex h-[17.5rem] flex-col justify-end gap-2.5 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_2.5rem)] sm:h-[16rem]"
             >
               {log.map((m) => (
@@ -157,20 +148,20 @@ export function Assistant() {
             </div>
 
             <div className="mt-6 flex min-h-11 items-center justify-between gap-4">
-              <p className="whitespace-nowrap font-semibold">Tell it something</p>
+              <p className="whitespace-nowrap font-semibold">{say.prompt}</p>
               {settled.length > 0 && (
                 <button
                   type="button"
                   onClick={reset}
                   className="min-h-11 whitespace-nowrap font-medium underline decoration-2 underline-offset-4"
                 >
-                  Start over
+                  {say.reset}
                 </button>
               )}
             </div>
-            <ul className="mt-1.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <ul className="mt-1.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
               {items.map((item) => {
-                const state = settled.includes(item.id) ? item.done : null;
+                const state = settled.includes(item.id) ? say.items[item.id].done : null;
                 return (
                   <li key={item.id}>
                     <button
@@ -185,8 +176,8 @@ export function Assistant() {
                       )}
                     >
                       <item.Icon weight="fill" className="size-6" />
-                      <span className="mb-1 mt-3 font-semibold">{item.name}</span>
-                      <span className="mt-auto">{state ?? `${item.price}k`}</span>
+                      <span className="mb-1 mt-3 font-semibold">{say.items[item.id].name}</span>
+                      <span className="mt-auto">{state ?? money(item.price)}</span>
                     </button>
                   </li>
                 );
@@ -208,8 +199,9 @@ function Bubble({
   onSave: (item: Item) => void;
   onSkip: () => void;
 }) {
+  const { assistant: say } = useCopy();
   const { mine, text, deciding, id } = message;
-  const first = id < opening.length;
+  const first = id < OPENING;
 
   return (
     <motion.div
@@ -228,10 +220,10 @@ function Bubble({
       {deciding && (
         <div className="mb-1 mt-3.5 flex flex-wrap gap-2">
           <button type="button" className={button("sm", "h-11")} onClick={() => onSave(deciding)}>
-            Make it a goal
+            {say.goalYes}
           </button>
           <button type="button" className={ghost("h-11")} onClick={onSkip}>
-            Not now
+            {say.goalNo}
           </button>
         </div>
       )}
@@ -241,10 +233,12 @@ function Bubble({
 
 /** Debts and goals stay on show next to today's number. */
 function Shelf({ kept, onClear }: { kept: Item[]; onClear: (item: Item) => void }) {
+  const { assistant: say } = useCopy();
+
   if (kept.length === 0) {
     return (
       <p className="grid place-items-center rounded-2xl border-2 border-dashed border-ink/25 p-4 text-center leading-snug text-ink/75">
-        Debts and goals wait here
+        {say.empty}
       </p>
     );
   }
@@ -263,9 +257,9 @@ function Shelf({ kept, onClear }: { kept: Item[]; onClear: (item: Item) => void 
             className="flex flex-1 flex-wrap items-center justify-between gap-x-4 rounded-2xl bg-sun px-4 py-2.5 leading-snug"
           >
             <span>
-              <span className="block font-semibold">{item.id === "loan" ? "Aziz" : item.name}</span>
+              <span className="block font-semibold">{item.id === "loan" ? say.aziz : say.items[item.id].name}</span>
               <span className="block text-base sm:text-lg">
-                {item.id === "loan" ? `owes you ${item.price}k` : "80k a week"}
+                {item.id === "loan" ? say.owes : say.weekly}
               </span>
             </span>
             <button
@@ -273,7 +267,7 @@ function Shelf({ kept, onClear }: { kept: Item[]; onClear: (item: Item) => void 
               onClick={() => onClear(item)}
               className="min-h-10 font-medium underline decoration-2 underline-offset-4"
             >
-              {item.id === "loan" ? "Paid back" : "Drop it"}
+              {item.id === "loan" ? say.paid : say.drop}
             </button>
           </motion.li>
         ))}
