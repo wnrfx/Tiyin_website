@@ -1,11 +1,18 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
+import { TelegramLogo } from "@phosphor-icons/react/dist/csr/TelegramLogo";
 import { Jump, Mark, Rise, button } from "@/components/ui/kit";
-import { cast, coin } from "@/lib/cast";
-import { useCopy } from "@/lib/i18n";
+import { cast } from "@/lib/cast";
+import { useCopy, useLanguage } from "@/lib/i18n";
 import { Zone, usePage, type PlanId } from "@/lib/page";
 import { plans } from "@/lib/plans";
-import { cn } from "@/utils/cn";
+import {
+  TELEGRAM_BOT_HANDLE,
+  contactBotUrl,
+  feedbackBotUrl,
+  waitlistBotUrl,
+} from "@/lib/telegram";
 
 export function Start() {
   const { short, swept } = usePage();
@@ -57,93 +64,71 @@ export function Start() {
 
 function SignUp() {
   const { plan, setPlan } = usePage();
+  const { lang } = useLanguage();
   const { start } = useCopy();
-  const [email, setEmail] = useState("");
-  const [problem, setProblem] = useState<"missing" | "invalid" | null>(null);
-  const [sent, setSent] = useState(false);
   const chosen = plans.find((p) => p.id === plan)!;
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const value = email.trim();
-    if (!value) return setProblem("missing");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-      return setProblem("invalid");
-    }
-    setProblem(null);
-    setSent(true);
-  };
-
-  if (sent) {
-    return (
-      <div role="status" className="mt-9 flex max-w-[34rem] items-center gap-5 rounded-[2rem] bg-white p-5 pr-7">
-        <motion.img
-          src={coin}
-          alt=""
-          className="size-16 shrink-0"
-          initial={{ y: -260, rotate: -540 }}
-          animate={{ y: 0, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 130, damping: 13 }}
-        />
-        <p className="text-lg leading-snug">
-          <strong className="block text-xl font-bold">{start.doneTitle}</strong>
-          {start.done(email.trim())}
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={submit} noValidate className="mt-9 max-w-[36rem]">
-      <label htmlFor="email" className="mb-2.5 block text-lg font-semibold">
-        {start.email}
-      </label>
-      <div className="flex flex-col gap-3 sm:relative sm:block">
-        <input
-          id="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          value={email}
-          aria-invalid={problem !== null}
-          aria-describedby={problem ? "email-problem" : undefined}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (problem) setProblem(null);
-          }}
-          className={cn(
-            "h-16 w-full rounded-full border-2 bg-white px-6 text-xl outline-offset-4 placeholder:text-ink/70 sm:h-[4.5rem] sm:pr-60",
-            problem ? "border-ember" : "border-ink",
-          )}
-        />
-        <button type="submit" className={button("md", "h-16 sm:absolute sm:right-2 sm:top-2 sm:h-14")}>
+    <div className="mt-9 max-w-[36rem]">
+      <p className="mb-2.5 text-lg font-semibold">{start.telegramLabel}</p>
+      <a
+        id="telegram-cta"
+        href={waitlistBotUrl(plan, lang)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex flex-col gap-3 rounded-[2rem] border-2 border-ink bg-white p-2 pl-5 outline-offset-4 transition-colors hover:bg-mist sm:h-[4.5rem] sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:py-2 sm:pl-6 sm:pr-2"
+      >
+        <span className="flex min-h-11 items-center gap-3 text-xl font-semibold text-ink sm:min-h-0">
+          <TelegramLogo weight="fill" aria-hidden className="size-7 shrink-0" />
+          <span className="truncate">{TELEGRAM_BOT_HANDLE}</span>
+        </span>
+        <span className={button("md", "h-14 w-full sm:w-auto")}>
           {chosen.id === "free" ? start.submitFree : start.submit(chosen.name)}
-        </button>
-      </div>
+          <ArrowUpRight
+            weight="bold"
+            aria-hidden
+            className="size-5 transition-transform duration-300 ease-pop group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </span>
+      </a>
       <div className="mt-3 min-h-7 text-lg">
-        {problem ? (
-          <p id="email-problem" role="alert" className="font-semibold text-[#8a2408]">
-            {start[problem]}
-          </p>
-        ) : (
-          <label>
-            {start.plan}{" "}
-            <select
-              value={plan}
-              onChange={(e) => setPlan(e.target.value as PlanId)}
-              className="rounded-md bg-transparent font-semibold underline decoration-2 underline-offset-4"
-            >
-              {plans.map((p) => (
-                <option key={p.id} value={p.id} className="text-ink">
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        <label>
+          {start.plan}{" "}
+          <select
+            value={plan}
+            onChange={(e) => setPlan(e.target.value as PlanId)}
+            className="rounded-md bg-transparent font-semibold underline decoration-2 underline-offset-4"
+          >
+            {plans.map((p) => (
+              <option key={p.id} value={p.id} className="text-ink">
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
-    </form>
+      <p className="mt-2 max-w-[32rem] text-base leading-snug text-ink/80">
+        {start.telegramHint}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-base font-semibold">
+        <a
+          href={feedbackBotUrl(lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
+        >
+          {start.feedback}
+        </a>
+        <a
+          href={contactBotUrl(lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
+        >
+          {start.contact}
+        </a>
+      </div>
+    </div>
   );
 }
 
@@ -159,7 +144,8 @@ const links = [
 
 export function Footer() {
   const { short } = usePage();
-  const { nav } = useCopy();
+  const { lang } = useLanguage();
+  const { nav, start } = useCopy();
 
   return (
     <Zone id="footer" tone="ink" tag="footer" className="z-10 py-12 lg:py-14">
@@ -180,6 +166,22 @@ export function Footer() {
                 {nav.links[l.to]}
               </Jump>
             ))}
+          <a
+            href={feedbackBotUrl(lang)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-8 transition-[text-decoration-color] hover:decoration-current"
+          >
+            {start.feedback}
+          </a>
+          <a
+            href={contactBotUrl(lang)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-8 transition-[text-decoration-color] hover:decoration-current"
+          >
+            {start.contact}
+          </a>
         </nav>
         <p className="max-w-[24rem] text-base leading-snug text-white/80">
           {nav.legal} © {new Date().getFullYear()} Tiyin

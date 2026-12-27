@@ -85,7 +85,7 @@ export function Nav() {
             className="hidden text-[1.0625rem] lg:flex"
           />
           <LanguagePicker />
-          <Jump to="start" focus="email" className={button("sm", "max-sm:px-4")}>
+          <Jump to="start" focus="telegram-cta" className={button("sm", "max-sm:px-4")}>
             {nav.cta}
           </Jump>
           <button

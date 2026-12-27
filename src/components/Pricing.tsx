@@ -61,7 +61,7 @@ function Row({ plan }: { plan: Plan }) {
           <p className="mt-1 text-lg">{plan.id === "free" ? pricing.free : pricing.later}</p>
           <Jump
             to="start"
-            focus="email"
+            focus="telegram-cta"
             onJump={() => setPlan(plan.id)}
             className={button("md", "mt-9 hidden lg:inline-flex")}
           >
@@ -78,7 +78,7 @@ function Row({ plan }: { plan: Plan }) {
         <div className="mt-9 flex items-end justify-between gap-3 sm:gap-6 md:col-span-2 lg:col-span-1 lg:mt-0 lg:justify-start">
           <Jump
             to="start"
-            focus="email"
+            focus="telegram-cta"
             onJump={() => setPlan(plan.id)}
             className={button("md", "mb-7 px-5 min-[360px]:px-6 sm:mb-8 sm:px-7 lg:hidden")}
           >

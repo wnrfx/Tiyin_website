@@ -139,7 +139,7 @@ export function Hero() {
               ))}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-7 lg:mt-6">
-              <Jump to="start" focus="email" className={button("md", "px-6 text-[1.0625rem] sm:px-7 sm:text-lg")}>
+              <Jump to="start" focus="telegram-cta" className={button("md", "px-6 text-[1.0625rem] sm:px-7 sm:text-lg")}>
                 {hero.cta}
               </Jump>
               <Jump

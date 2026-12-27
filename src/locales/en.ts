@@ -347,14 +347,13 @@ export const en = {
     body: "In Uzbekistan it’s a hundredth of a som. The word first meant squirrel, from the days when squirrel pelts were money. Small amounts, put away by a squirrel: that’s the whole idea.",
     swept: (k: number) =>
       `You cancelled ${money(k)} so’m a month of pretend subscriptions up there. Want to try it on your real ones?`,
-    email: "Your email",
+    telegramLabel: "Join on Telegram",
     submitFree: "Get Tiyin free",
     submit: (plan: string) => `Get Tiyin ${plan}`,
     plan: "Starting on",
-    missing: "Type your email first.",
-    invalid: "That email looks unfinished. Check the part after the @.",
-    doneTitle: "That’s your first one.",
-    done: (email: string) => `We’ll write to ${email} when your Tiyin is ready. One email, and it’s short.`,
+    telegramHint: "Opens our Telegram bot for the waitlist, feedback and support.",
+    feedback: "Leave feedback",
+    contact: "Contact us",
   },
 };
 
