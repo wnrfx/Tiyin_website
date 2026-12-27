@@ -5,7 +5,7 @@ import { ru } from "@/locales/ru";
 import { uz } from "@/locales/uz";
 
 export const languages = [
-  { id: "uz", short: "UZ", name: "Oʻzbekcha" },
+  { id: "uz", short: "UZ", name: "Özbekça" },
   { id: "ru", short: "RU", name: "Русский" },
   { id: "en", short: "EN", name: "English" },
 ] as const;
