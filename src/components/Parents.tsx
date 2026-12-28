@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Perch } from "@/components/ui/Perch";
 import { Rolling } from "@/components/ui/Rolling";
-import { Mark, Panel, Rise, button, ghost } from "@/components/ui/kit";
+import { Badge, Mark, Panel, Rise, button, ghost } from "@/components/ui/kit";
 import { cast, coin } from "@/lib/cast";
 import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
@@ -23,6 +23,7 @@ export function Parents() {
     <Zone id="families" tone="leaf" className="overflow-x-clip py-24 lg:py-32">
       <div className="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center xl:gap-x-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <Rise>
+          <Badge status="soon" className="mb-5" />
           <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
             <span className="block">{parents.title[0]}</span>
             <span className="block">{parents.title[1]}</span>

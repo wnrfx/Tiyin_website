@@ -1,6 +1,8 @@
 import { useId, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { useCopy } from "@/lib/i18n";
 import { tones, type Tone } from "@/lib/page";
+import type { Status } from "@/lib/plans";
 import { glideTo } from "@/lib/scroll";
 import { cn } from "@/utils/cn";
 
@@ -53,6 +55,21 @@ export function Panel({
     <div className={cn("bg-bg text-fg", className)} style={colours}>
       {children}
     </div>
+  );
+}
+
+/** Says whether something is in early access or still to come. */
+export function Badge({ status, className }: { status: Status; className?: string }) {
+  const { status: words } = useCopy();
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full border-2 border-fg px-3.5 py-1 text-base font-semibold leading-snug",
+        className,
+      )}
+    >
+      {words[status]}
+    </span>
   );
 }
 

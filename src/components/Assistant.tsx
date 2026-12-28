@@ -7,7 +7,7 @@ import { Headphones } from "@phosphor-icons/react/dist/csr/Headphones";
 import { Taxi } from "@phosphor-icons/react/dist/csr/Taxi";
 import { Perch } from "@/components/ui/Perch";
 import { Rolling } from "@/components/ui/Rolling";
-import { Panel, Rise, button, ghost } from "@/components/ui/kit";
+import { Badge, Panel, Rise, button, ghost } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
 import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
@@ -106,6 +106,7 @@ export function Assistant() {
     <Zone id="assistant" tone="sun" className="overflow-x-clip py-24 lg:py-32">
       <div className="wrap grid gap-x-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
         <Rise className="lg:order-2">
+          <Badge status="early" className="mb-5" />
           <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
             <span className="block">{say.title[0]}</span>
             <span className="block">{say.title[1]}</span>

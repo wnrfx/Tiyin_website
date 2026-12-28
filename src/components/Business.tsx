@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Perch } from "@/components/ui/Perch";
 import { Rolling } from "@/components/ui/Rolling";
-import { Mark, Panel, Rise } from "@/components/ui/kit";
+import { Badge, Mark, Panel, Rise } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
 import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
@@ -28,6 +28,7 @@ export function Business() {
     <Zone id="business" tone="dusk" className="overflow-x-clip py-24 lg:py-32">
       <div className="wrap grid gap-x-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
         <Rise className="lg:order-2">
+          <Badge status="soon" className="mb-5" />
           <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
             <span className="block">{business.title[0]}</span>
             <span className="block">{business.title[1]}</span>

@@ -100,7 +100,7 @@ export function Day() {
                 <Panel className="rounded-[1.75rem] p-6 sm:p-8">
                   <p className="flex items-center gap-2.5 font-semibold">
                     <Mark className="size-7" />
-                    Tiyin
+                    Tiyin AI
                     <span className="ml-auto font-normal opacity-70">
                       {m.hour}:{String(m.minute).padStart(2, "0")}
                       <span className="sr-only"> {day.moments[i].when}</span>

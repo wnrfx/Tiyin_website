@@ -143,7 +143,7 @@ export function Hero() {
                 {hero.cta}
               </Jump>
               <Jump
-                to={short ? "assistant" : "day"}
+                to="how"
                 className="group inline-flex min-h-11 items-center gap-1.5 text-[1.0625rem] font-semibold underline decoration-2 underline-offset-8 sm:text-lg"
               >
                 {hero.how}

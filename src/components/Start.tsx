@@ -4,15 +4,16 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { TelegramLogo } from "@phosphor-icons/react/dist/csr/TelegramLogo";
 import { Jump, Mark, Rise, button } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
+import { CONTACT_EMAIL, CONTACT_URL, legalUrls } from "@/lib/contact";
 import { useCopy, useLanguage } from "@/lib/i18n";
 import { Zone, usePage, type PlanId } from "@/lib/page";
 import { plans } from "@/lib/plans";
 import {
   TELEGRAM_BOT_HANDLE,
-  contactBotUrl,
   feedbackBotUrl,
   waitlistBotUrl,
 } from "@/lib/telegram";
+import { cn } from "@/utils/cn";
 
 export function Start() {
   const { short, swept } = usePage();
@@ -120,9 +121,7 @@ function SignUp() {
           {start.feedback}
         </a>
         <a
-          href={contactBotUrl(lang)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={CONTACT_URL}
           className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
         >
           {start.contact}
@@ -142,6 +141,8 @@ const links = [
   { to: "questions", long: true },
 ] as const;
 
+const legalLink = "inline-flex min-h-11 items-center underline decoration-2 underline-offset-4";
+
 export function Footer() {
   const { short } = usePage();
   const { lang } = useLanguage();
@@ -152,7 +153,7 @@ export function Footer() {
       <div className="wrap flex flex-col gap-x-16 gap-y-9 lg:flex-row lg:items-center lg:justify-between">
         <Jump to="top" className="flex items-center gap-2.5 self-start" aria-label={nav.top}>
           <Mark />
-          <span className="headline -mt-1 text-[1.75rem]">tiyin</span>
+          <span className="headline -mt-1 text-[1.75rem]">tiyin ai</span>
         </Jump>
         <nav aria-label={nav.footer} className="flex flex-wrap gap-x-7 gap-y-1">
           {links
@@ -175,17 +176,33 @@ export function Footer() {
             {start.feedback}
           </a>
           <a
-            href={contactBotUrl(lang)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={CONTACT_URL}
             className="inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-8 transition-[text-decoration-color] hover:decoration-current"
           >
             {start.contact}
           </a>
         </nav>
-        <p className="max-w-[24rem] text-base leading-snug text-white/80">
-          {nav.legal} © {new Date().getFullYear()} Tiyin
-        </p>
+      </div>
+      <div className="wrap mt-9 text-base leading-snug text-white/80">
+        <div className="flex flex-wrap gap-x-7 gap-y-1">
+          <a href={CONTACT_URL} className={cn(legalLink, "max-w-full break-all")}>
+            {CONTACT_EMAIL}
+          </a>
+          {(["privacy", "terms"] as const).map((id) => {
+            const url = legalUrls[id];
+            return url ? (
+              <a key={id} href={url} className={legalLink}>
+                {nav[id]}
+              </a>
+            ) : (
+              <span key={id} className="inline-flex min-h-11 items-center">
+                {nav[id]} ({nav.pending})
+              </span>
+            );
+          })}
+        </div>
+        <p className="mt-4 max-w-[60rem]">{nav.legal}</p>
+        <p className="mt-4">© {new Date().getFullYear()} Tiyin AI</p>
       </div>
     </Zone>
   );

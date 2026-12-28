@@ -27,7 +27,7 @@ export const tones = {
 } as const;
 
 export type Tone = keyof typeof tones;
-export type PlanId = "free" | "pro" | "family" | "business";
+export type PlanId = "free" | "pro" | "student" | "family" | "business";
 
 type PageState = {
   /** The short version of the page: key lines and demos only. */

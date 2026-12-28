@@ -15,7 +15,7 @@ import { Television } from "@phosphor-icons/react/dist/csr/Television";
 import { Translate } from "@phosphor-icons/react/dist/csr/Translate";
 import { Perch } from "@/components/ui/Perch";
 import { Rolling } from "@/components/ui/Rolling";
-import { Rise, button, ghost } from "@/components/ui/kit";
+import { Badge, Rise, button, ghost } from "@/components/ui/kit";
 import { cast } from "@/lib/cast";
 import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
@@ -94,6 +94,7 @@ export function Subs() {
       <div className="wrap">
         <div className="relative">
           <Rise className="max-w-[52rem] lg:pb-24 lg:pr-24">
+            <Badge status="early" className="mb-5" />
             <h2 className="headline text-[clamp(2.75rem,5.4vw,5.75rem)]">
               {subs.title}
             </h2>

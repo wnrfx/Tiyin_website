@@ -62,7 +62,7 @@ export function Nav() {
       <div className="wrap flex h-16 items-center gap-6 lg:h-[4.5rem]">
         <Jump to="top" className="flex items-center gap-2.5" aria-label={nav.top}>
           <Mark />
-          <span className="headline -mt-1 text-[1.75rem]">tiyin</span>
+          <span className="headline -mt-1 text-[1.75rem]">tiyin<span className="max-[379px]:hidden"> ai</span></span>
         </Jump>
 
         <nav aria-label={nav.main} className="ml-6 hidden gap-8 text-[1.0625rem] font-medium lg:flex">

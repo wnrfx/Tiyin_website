@@ -1,6 +1,8 @@
-# Tiyin
+# Tiyin AI
 
-Landing page for **Tiyin**, an AI finance assistant for Uzbekistan: spending sorted from bank messages, subscriptions, P2P limits, bill splitting, cashback and savings goals, for individuals, families and small businesses.
+Landing page for **Tiyin AI**, an independent finance assistant for Uzbekistan. It is not a bank and does not hold user funds.
+
+Copy lives in `src/locales` (EN, RU, UZ). `early` / `soon` statuses are in `src/components/Features.tsx` and `src/lib/plans.ts`, and the contact email and legal document links are in `src/lib/contact.ts`.
 
 ## Tech stack
 

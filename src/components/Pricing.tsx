@@ -1,9 +1,10 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap";
 import { Infinity as Unlimited } from "@phosphor-icons/react/dist/csr/Infinity";
 import { Storefront } from "@phosphor-icons/react/dist/csr/Storefront";
 import { Rolling } from "@/components/ui/Rolling";
-import { Jump, Panel, Rise, button } from "@/components/ui/kit";
+import { Badge, Jump, Panel, Rise, button } from "@/components/ui/kit";
 import { useCopy } from "@/lib/i18n";
 import { Zone, usePage } from "@/lib/page";
 import { plans, type Plan } from "@/lib/plans";
@@ -25,6 +26,7 @@ export function Pricing() {
             <Row key={plan.id} plan={plan} />
           ))}
         </ul>
+        <p className="mt-6 max-w-[44rem] text-lg">{pricing.note}</p>
 
         <Rise className="mt-14 lg:mt-20">
           <p className="max-w-[23em] text-[clamp(1.75rem,3.3vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.035em]">
@@ -57,15 +59,16 @@ function Row({ plan }: { plan: Plan }) {
           <h3 className="text-[clamp(1.875rem,3vw,2.875rem)] font-bold leading-[1.05] tracking-[-0.035em]">
             {words.fits}
           </h3>
-          <p className="mt-3 text-xl font-semibold">Tiyin {plan.name}</p>
-          <p className="mt-1 text-lg">{plan.id === "free" ? pricing.free : pricing.later}</p>
+          <p className="mt-3 text-xl font-semibold">Tiyin AI {plan.name}</p>
+          <p className="mt-1 text-lg">{pricing.price[plan.id]}</p>
+          <Badge status={plan.status} className="mt-4" />
           <Jump
             to="start"
             focus="telegram-cta"
             onJump={() => setPlan(plan.id)}
             className={button("md", "mt-9 hidden lg:inline-flex")}
           >
-            {plan.id === "free" ? pricing.start : pricing.get(plan.name)}
+            {plan.id === "free" ? pricing.start : pricing.join}
           </Jump>
         </div>
 
@@ -80,9 +83,9 @@ function Row({ plan }: { plan: Plan }) {
             to="start"
             focus="telegram-cta"
             onJump={() => setPlan(plan.id)}
-            className={button("md", "mb-7 px-5 min-[360px]:px-6 sm:mb-8 sm:px-7 lg:hidden")}
+            className={button("md", "mb-7 px-5 max-[359px]:px-4 max-[359px]:text-base min-[360px]:px-6 sm:mb-8 sm:px-7 lg:hidden")}
           >
-            {plan.id === "free" ? pricing.start : pricing.get(plan.name)}
+            {plan.id === "free" ? pricing.start : pricing.join}
           </Jump>
           <motion.p style={{ y }} className="pr-1.5 text-right lg:pr-0 lg:text-left">
             <span className="mb-4 block text-lg font-medium lg:mb-5">
@@ -93,6 +96,7 @@ function Row({ plan }: { plan: Plan }) {
             <span className="-mb-px flex justify-end text-[34vw] sm:text-[10rem] lg:justify-start lg:text-[12.5rem] xl:text-[15.5rem]">
               {typeof plan.stands === "number" && <Rolling value={plan.stands} places={1} />}
               {plan.stands === "unlimited" && <Unlimited weight="bold" aria-hidden className="-mb-[0.12em] size-[0.95em]" />}
+              {plan.stands === "student" && <GraduationCap weight="fill" aria-hidden className="-mb-[0.1em] size-[0.85em]" />}
               {plan.stands === "shop" && <Storefront weight="fill" aria-hidden className="-mb-[0.1em] size-[0.85em]" />}
             </span>
           </motion.p>

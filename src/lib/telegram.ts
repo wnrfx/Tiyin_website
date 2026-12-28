@@ -14,6 +14,3 @@ export const waitlistBotUrl = (plan: PlanId, lang: Lang): string =>
 
 export const feedbackBotUrl = (lang: Lang): string =>
   telegramBotUrl(`feedback_${lang}`);
-
-export const contactBotUrl = (lang: Lang): string =>
-  telegramBotUrl(`contact_${lang}`);

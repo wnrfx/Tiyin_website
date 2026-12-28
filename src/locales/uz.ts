@@ -5,21 +5,22 @@ const money = (k: number) =>
 
 export const uz: Copy = {
   meta: {
-    title: "Tiyin | Barça kartalaringiz uçun AI moliyaviy yordamçi",
+    title: "Tiyin AI | Barça kartalaringiz uçun moliyaviy yordamçi",
     description:
-      "Tiyin — Özbekiston uçun AI moliyaviy yordamçi. Xarajatlarni bank xabarlaridan ajratadi, obunalar va P2P limitlarini kuzatadi, hisobni böladi va keşbekni yiğadi. Siz, oilangiz va biznesingiz uçun.",
+      "Tiyin AI — Özbekiston uçun mustaqil moliyaviy yordamçi. UZCARD, HUMO, Visa va Mastercard kartalari bilan işlaydi, xarajatlar, obunalar va P2P limitlarini kuzatadi. U bank emas va pulingizni saqlamaydi.",
   },
   money,
   millions: (m) => `${m}\u00a0mln`,
   units: { k: "ming", m: "mln" },
   sums: "söm",
+  status: { early: "Erta kiriş", soon: "Tez orada" },
   nav: {
     main: "Asosiy navigatsiya",
     menu: "Menyu",
     footer: "Sahifa ostidagi navigatsiya",
     open: "Menyuni oçiş",
     close: "Menyuni yopiş",
-    top: "Tiyin, sahifa boşiga",
+    top: "Tiyin AI, sahifa boşiga",
     language: "Til",
     short: "Qisqaça",
     hint: "Öqişga vaqt yöqmi? Qisqa versiyada eng muhimi va demolar qoladi.",
@@ -35,7 +36,11 @@ export const uz: Copy = {
       pricing: "Tariflar",
       questions: "Savollar",
     },
-    legal: "Tiyin — moliyaviy yordamçi, bank yoki moliyaviy maslahatçi emas.",
+    legal:
+      "Tiyin AI — mustaqil moliyaviy texnologik yordamçi. U bank, tölov taşkiloti yoki moliya muassasasi emas. Tiyin AI foydalanuvçilar mablağini uşlab turmaydi, saqlamaydi va bevosita hisob-kitob qilmaydi. Mamlakat içidagi barça narxlar özbek sömida (UZS). Bank va tölov tarmoqlari nomlari hamda logotiplari tegişli egalarining tovar belgilaridir.",
+    privacy: "Maxfiylik siyosati",
+    terms: "Şartlar / Ommaviy oferta",
+    pending: "tayyorlanmoqda",
   },
   alt: {
     everyone: "Bitta jez tanga uşlab turgan kigizdan yasalgan malla olmaxon",
@@ -47,7 +52,7 @@ export const uz: Copy = {
   },
   hero: {
     label: "Kiriş",
-    cta: "Bepul boşlaş",
+    cta: "Erta kirişga yoziliş",
     how: "Qanday işlaydi",
     who: "Kim uçun?",
     full: "Töliq versiyani körsatiş",
@@ -57,38 +62,55 @@ export const uz: Copy = {
         label: "Özim uçun",
         before: "Bugun sizda",
         after: "söm bor.",
-        long: "Tiyin — AI moliyaviy yordamçi. U xarajatlarni bank xabarlaridan ajratadi, oldinda turgan tölovlarni hisobga oladi va qança pul qolganini aytadi.",
-        brief: "Xarajatlarni ajratib, qança pul qolganini aytadigan AI yordamçi.",
+        long: "Tiyin AI — barça kartalaringiz uçun mustaqil moliyaviy yordamçi. U xarajatlarni bank bildirişnomalaridan ajratadi, oldinda turgan tölovlarni hisobga oladi va qança pul qolganini aytadi. Pulingizni özida saqlamaydi.",
+        brief: "Xarajatlarni ajratib, qança pul qolganini aytadigan mustaqil yordamçi.",
       },
       parent: {
         label: "Oilam uçun",
         before: "Madinada",
         after: "söm qoldi.",
-        long: "Kunlik yoki haftalik limit qöying, bolalar pulni nimaga sarflayotganini köring va oilaviy çatdan yana pul yuboring. Beş kişigaça.",
-        brief: "Beş kişigaça bölgan oila uçun limitlar, xarajatlar va çöntak puli.",
+        long: "Tez orada, bulutli sinxronlaş bilan: kunlik va haftalik limitlar, bolalar xarajatlari va umumiy oilaviy çat. Beş kişigaça.",
+        brief: "Tez orada: beş kişigaça bölgan oila uçun limitlar, xarajatlar va umumiy maqsadlar.",
       },
       subs: {
         label: "Obunalarim köp",
         before: "Har oy bekorga",
         after: "söm ketyapti.",
-        long: "Sinov muddati tugagan, narxi oşgan yoki ikki marta pul yeçilgan obunalar. Tiyin ularni topadi va siz tanlaganini bekor qilişga yordam beradi.",
-        brief: "Tiyin unutilgan obunalarni topadi va bekor qilişga yordam beradi.",
+        long: "Sinov muddati tugagan, narxi oşgan yoki ikki marta pul yeçilgan obunalar. Tiyin AI ularni topadi, bir yillik narxini körsatadi va keyingi tölovdan oldin eslatadi.",
+        brief: "Tiyin AI unutilgan obunalarni topadi va uzaytirilişidan oldin eslatadi.",
       },
       business: {
         label: "Kafe yoki dökonim uçun",
         before: "Kafe foydasi",
         after: "söm, bu hafta.",
-        long: "Bu — xaridlar, ijara va soliqdan keyingi summa. Tiyin foyda va xarajatlarni, soliq taqvimini yuritadi va buxgalter uçun hisobot tayyorlaydi.",
-        brief: "Xaridlar, ijara va soliqdan keyingi foyda doim köz oldingizda.",
+        long: "Tez orada: xaridlar, ijara va taxminiy soliqdan keyingi foyda, soliq taqvimi va buxgalter uçun eksport.",
+        brief: "Tez orada: xaridlar, ijara va taxminiy soliqdan keyingi foyda.",
       },
     },
   },
+  how: {
+    title: "Qanday işlaydi",
+    steps: [
+      {
+        title: "Kartalarni qöşing. Bank parolisiz.",
+        body: "UZCARD, HUMO, Visa yoki Mastercard kartalarini 3D hamyonga qölda yoki kamera orqali qöşing. Tiyin AI heç qaçon bank loginingizni söramaydi.",
+      },
+      {
+        title: "Ovoz va ruxsatlarni tanlang.",
+        body: "Ovoz — ixtiyoriy. Bildirişnomalarga ruxsat ham: u faqat öqiş uçun va xarajatlar özi yozilişi uçun kerak. Ovoz bilan buyruq boşlaş mumkin, lekin ötkazmani doim özingiz PIN-kod yoki biometriya bilan tasdiqlaysiz.",
+      },
+      {
+        title: "Kuzating, tejang, harakat qiling.",
+        body: "Pul qayerga ketayotganini, qaysi kartada komissiyasiz P2P qolganini va nima ğayrioddiy ekanini köring. Tölaş vaqti kelganda Smart Bank Handoff bankingiz ilovasini oçadi.",
+      },
+    ],
+  },
   day: {
-    label: "Tiyin bilan bir kun",
-    title: ["Bank SMS yuboradi.", "Tiyin ularni tartibga soladi."],
+    label: "Tiyin AI bilan bir kun",
+    title: ["Bank bildirişnoma yuboradi.", "Tiyin AI tartibga soladi."],
     moments: [
       { when: "ertalab", says: "Bugun 85 ming söm sarflaşingiz mumkin. Ijara va telefon tölovi hisobga olingan." },
-      { when: "tuşlikda", says: "Tuşlik 35 ming böldi. Buni bank SMSidan körib, «Kafe»ga yozdim. 50 ming qoldi." },
+      { when: "tuşlikda", says: "Tuşlik 35 ming böldi. Buni bank bildirişnomasidan körib, «Kafe»ga yozdim. 50 ming qoldi." },
       {
         when: "bozorda",
         says: "Terminal ikki daqiqa oraliğida 18 mingdan ikki marta yeçdi. Bank uçun maʼlumotlarni tayyorlaymi?",
@@ -106,11 +128,11 @@ export const uz: Copy = {
   assistant: {
     title: ["Xarajatingizni ayting.", "Qolganini özi ajratadi."],
     body: [
-      "Karta tölovlari bankning SMS va push xabarlaridan özi ajraladi: metro va taksi, kafe, öyinlar, obunalar. Bozordagi naqd xarajatni esa ovoz bilan ayting yoki yozib yuboring.",
-      "Tiyin sizdan kim qarzdor ekanini ham eslab qoladi va orzularingizni jamğarma maqsadiga aylantiradi.",
+      "Ruxsatingiz bilan Tiyin AI bank bildirişnomalarini öqiydi va karta tölovlarini özi ajratadi: transport, taksi va samokat, kafe, öyinlar, obunalar. Bozordagi naqd xarajatni esa ovoz bilan ayting yoki yozib yuboring.",
+      "Tiyin AI sizdan kim qarzdor ekanini ham eslab qoladi va orzularingizni jamğarma maqsadiga aylantiradi.",
     ],
     today: "Bugun sizda",
-    chat: "Tiyin bilan çat",
+    chat: "Tiyin AI bilan çat",
     prompt: "Unga ayting",
     reset: "Boşidan",
     empty: "Qarzlar va maqsadlar şu yerda turadi",
@@ -121,7 +143,7 @@ export const uz: Copy = {
     ],
     items: {
       bazaar: { name: "Bozor", done: "Yozildi" },
-      taxi: { name: "Taksi", done: "SMSdan" },
+      taxi: { name: "Taksi", done: "Aniqlandi" },
       loan: { name: "Azizga qarz", done: "Kuzatuvda" },
       goal: { name: "Quloqçin", done: "Maqsad" },
     },
@@ -130,13 +152,13 @@ export const uz: Copy = {
     goalYes: "Maqsad qiliş",
     goalNo: "Hozir emas",
     goalYesAsk: "ha, maqsad bölsin",
-    goalYesReply: "Tayyor. Har hafta eslatib turaman. Qaytimni yaxlitlab borsangiz, tezroq yiğasiz.",
+    goalYesReply: "Tayyor. Natijani kuzatib, har hafta eslatib turaman.",
     goalNoAsk: "hozir emas",
     goalNoReply: "Yaxşi. Heç narsa özgarmaydi.",
     goalDropAsk: "quloqçinni olib taşla",
     goalDropReply: "Olib taşladim. Endi u haqda eslatmayman.",
     taxiAsk: "taksiga 14 ming ketdi",
-    taxiReply: (left) => `Bank SMSidan kördim va «Transport»ga yozdim. Sizda hali ham ${left} bor.`,
+    taxiReply: (left) => `Bank bildirişnomasidan kördim va «Transport»ga yozdim. Sizda hali ham ${left} bor.`,
     bazaarAsk: "bozor, pomidor va non, 30 ming",
     bazaarReply: (left) => `«Oziq-ovqat»ga yozdim. ${left} qoldi.`,
     loanAsk: "azizga 20 ming qarz berdim",
@@ -151,7 +173,7 @@ export const uz: Copy = {
   },
   subs: {
     title: "Siz unutib yuborgan ilovalarga pul tölayapsiz.",
-    body: "Tiyin obunalarni bank xabarlaridan topadi, har oylik yoki yillik tölovdan oldin eslatadi va şubhalilarini belgilaydi. Bekor qiliş uçun bittasini bosing yoki belgilanganlarning hammasini birdan olib taşlang.",
+    body: "Tiyin AI takroriy tölovlarni bank bildirişnomalaridan topadi, bir yillik narxini körsatadi va uzaytirilişidan oldin eslatadi. Sinab köring: keraksizlarini bosing. Haqiqatda obunani xizmatning özida siz bekor qilasiz.",
     every: "Har oy, misol uçun",
     surprise: "Ularning yarmida kutilmagan narsa bor.",
     keep: (month) => `Oyiga ${money(month)} söm yoningizda qoladi. Bir yilda bu ${money(month * 12)} söm.`,
@@ -177,8 +199,8 @@ export const uz: Copy = {
   parents: {
     title: ["Limitni siz qöyasiz.", "Ular çatda söraydi."],
     body: [
-      "Har bir bolaga kunlik yoki haftalik limit bering va pul nimaga ketayotganini köring. Köproq kerak bölsa, bola oilaviy çatda söraydi, siz esa pulni öşa yerdan yuborasiz.",
-      "Bitta tarif beş kişigaça bölgan oilaga yetadi. Umumiy maqsadlar uçun birga jamğarasiz.",
+      "Har bir bolaga kunlik yoki haftalik xarajat limitini bering va u oşganda ogohlantiriş oling. Köproq kerak bölsa, bola oilaviy çatda söraydi. Rozi bölsangiz, pulni öz bankingiz ilovasidan yuborasiz.",
+      "Bitta tarif beş kişigaça bölgan oilaga möljallanadi: bulutli sinxronlaş va umumiy maqsadlar bilan.",
     ],
     yours: "Sizning telefoningiz",
     ask: "Jasur 60 ming sömlik skeyt ğildiraklarini olmoqçi. Bu uning kunlik limitidan köp.",
@@ -208,8 +230,8 @@ export const uz: Copy = {
   business: {
     title: ["Savdo köp — hali foyda emas.", "Qança qolganini köring."],
     body: [
-      "Kafe, dökon va yakka tartibdagi tadbirkorlar uçun. Tiyin tuşum, xaridlar va doimiy tölovlarni hisoblaydi, egasiga esa qisqa xulosa yozadi.",
-      "U soliqni hisoblaydi, muddatlarni eslab turadi va tölov rekvizitlarini tayyorlaydi. Buxgalter tayyor maʼlumotlarni oladi.",
+      "Kafe, dökon va yakka tartibdagi tadbirkorlar uçun. Tiyin AI tuşum, yetkazib beruvçilar va ijarani hisobga oladi, egasiga esa qisqa xulosa yozadi.",
+      "U soliqni taxminan hisoblaydi, qança ajratişni aytadi va muddatlarni eslatadi. Soliqni avtomatik tölaş kelajakdagi litsenziyali hamkorlar va E-IMZOga boğliq.",
     ],
     yours: "Kafengiz, şu hafta",
     leftLabel: (left) => `${left} söm qoldi`,
@@ -219,79 +241,98 @@ export const uz: Copy = {
   },
   features: {
     title: "Endi özingiz qilmaydigan mayda işlar",
+    note: "Tiyin AI hozir erta kiriş bosqiçida. Imkoniyatlar bosqiçma-bosqiç yoqiladi, şuning uçun ayrimlari sizdagi versiyada hali bölmasligi mumkin.",
     cards: [
       {
-        title: "Çekni skanerlang. Hisobni böling.",
-        body: "Soliq QR-kodini skanerlang yoki qoğoz çekni suratga oling. Tiyin taomlar va xizmat haqini bölib, kim qança berişini körsatadi.",
-        plans: "Pro va Family",
-      },
-      {
-        title: "Ikki marta yeçildimi? Darrov bilasiz.",
-        body: "Terminal bir summani ikki marta yeçsa, obuna qimmatlaşsa yoki biror toifadagi xarajat odatdagidan keskin oşsa, push xabar keladi.",
-        plans: "Pro, Family va Business",
+        title: "Barça kartalar. Hammasi toifalarda.",
+        body: "Tiyin AI bankning push va SMS bildirişnomalarini faqat roziligingiz bilan öqiydi va tölovlarni ajratadi: transport, taksi va samokat, kafe, Spotify, Yandex, Uzum va PS Plus kabi obunalar, Steam, Epic va Riot öyinlari.",
+        plans: "Free va Pro",
       },
       {
         title: "Komissiyasiz kartadan yuboring.",
-        body: "Tiyin Uzum, TBC, AVO, Humo va Uzcard kartalaridagi oylik komissiyasiz P2P limitlarini hisoblaydi. Qaysi karta köproq keşbek berişini ham aytadi.",
-        plans: "Pro va Family",
+        body: "Har bir kartada oylik komissiyasiz P2P limitining qança qismi işlatilganini kuzating. Ötkazmadan oldin Tiyin AI arzonroq yoki foydaliroq kartani tavsiya qiladi. Limit va komissiyalarni bankingiz belgilaydi.",
+        plans: "Pro",
       },
       {
-        title: "Barça keşbek bitta jamğarmada.",
-        body: "Hamma bank kartalaridagi keşbek bir joyda jamlanadi va maqsadingizga qöşiladi. Summa çeklanmagan.",
-        plans: "Pro va Family",
+        title: "Ikki marta yeçildimi? Darrov bilasiz.",
+        body: "Terminal pulni ikki marta yeçganga öxşasa, obuna qimmatlaşsa yoki xarajat odatdagidan keskin oşsa, ogohlantiriş keladi.",
+        plans: "Pro",
       },
       {
-        title: "Qaytimni yaxlitlang. Maqsadga yeting.",
-        body: "Maqsad tanlang: Tiyin haftalik summani hisoblaydi, natijani körsatadi va bank ilovasida pul ötkazişni eslatadi.",
-        plans: "Free, Pro va Family",
+        title: "«Obunalar kuşandasi».",
+        body: "Barça takroriy tölovlar, ularning bir yillik narxi va uzaytiriliş sanasi. Eslatma pul yeçilişidan oldin keladi.",
+        plans: "Pro",
       },
       {
-        title: "Dökonda nima olganingizni biling.",
-        body: "Korzinka, Havas va boşqa dökonlar çekidagi QR-kodni skanerlang va xarajatni har bir mahsulot böyiça köring.",
-        plans: "Pro va Family",
+        title: "Çekni skanerlang. Hisobni böling.",
+        body: "Fiskal QR-kodni (ofd.soliq.uz) skanerlang yoki qoğoz çekni suratga oling. Tiyin AI xaridlarni birma-bir körsatadi va qaysi döstingiz qança berişini hisoblaydi.",
+        plans: "Pro",
+      },
+      {
+        title: "Barça keşbek bitta hisobda.",
+        body: "Keşbek jamğarmasi kartalaringizdagi keşbekni qöşib, maqsadingizga hisoblaydi. Bu faqat hisob: pulning özi bankdagi hisoblaringizda qoladi. Avtomatik ötkaziş keyinroq, litsenziyali hamkorlar orqali paydo bölişi mumkin.",
+        plans: "Maqsadlar Freeda, keşbek Proda",
+      },
+      {
+        title: "Naqd pul, bozor va kim kimdan qarz.",
+        body: "Naqd sarflaganingizni ayting yoki yozing, bir neça soniyada qayd etiladi. Tiyin AI bergan va olgan qarzlaringizni ham eslab qoladi.",
+        plans: "Matn Freeda, ovoz Proda",
       },
     ],
   },
   pricing: {
     title: "Bepul boşlang. Keragini qöşing.",
-    start: "Bepul boşlaş",
-    get: (plan) => `${plan} tanlaş`,
-    free: "Bepul",
-    later: "Narxi işga tuşganda eʼlon qilinadi",
+    start: "Bepul yoziliş",
+    join: "Kutiş röyxatiga",
+    price: {
+      free: "0 UZS",
+      pro: "Sömdagi narxi işga tuşganda eʼlon qilinadi",
+      student: "Çegirmali narx sömda, işga tuşganda eʼlon qilinadi",
+      family: "Sömdagi narxi işga tuşganda eʼlon qilinadi",
+      business: "Sömdagi narxi işga tuşganda eʼlon qilinadi",
+    },
     unlimited: "Çeklanmagan",
-    principle: "Hisobni aniq qoidalar yuritadi. Suhbatni AI olib boradi. Şuning uçun raqamlaringiz heç qaçon taxmin emas.",
+    note: "Mamlakat içidagi barça narxlar özbek sömida (UZS). AQŞ dollari faqat valyuta kartalarini hisobga oliş uçun işlatiladi.",
+    principle: "Hisobni aniq qoidalar yuritadi. Suhbatni AI olib boradi. Şuning uçun summalaringizni heç qaçon til modeli öylab topmaydi.",
     plans: {
       free: {
         fits: "Odat qiliş uçun",
         caption: "ta karta",
         gets: [
-          "Xarajatlar SMS va pushdan ajratiladi",
-          "P2P uçun bank ilovasiga ötiş",
+          "Avtomatik toifalar",
+          "Smart Bank Handoff: bank ilovasiga ötiş",
           "Bitta jamğarma maqsadi",
-          "Tölovlar haqida oddiy eslatmalar",
         ],
       },
       pro: {
         fits: "Pulingiz töliq nazoratda",
-        caption: "karta, söm va dollarda",
+        caption: "karta, UZS va USD hisobi",
         gets: [
-          "Ovoz va AI maslahatlari",
-          "Qulay karta va P2P limitlari",
+          "AI çat va ovoz",
+          "Aqlli P2P limitlari",
           "Çekni böliş",
-          "Ikki marta yeçilganda ogohlantiriş",
+          "Ğayrioddiy xarajat ogohlantirişi",
           "«Obunalar kuşandasi»",
           "Keşbek jamğarmasi",
+        ],
+      },
+      student: {
+        fits: "Talaba byudjetiga mos Pro",
+        caption: "universitet talabalari uçun",
+        gets: [
+          "Prodagi hamma narsa",
+          "Universitet talabalari uçun arzonroq narx",
         ],
       },
       family: {
         fits: "Butun oila uçun",
         caption: "kişi",
         gets: [
-          "Prodagi hamma narsa",
+          "Telefonlar orasida bulutli sinxronlaş",
           "Bolalar xarajatlari",
           "Kunlik va haftalik limitlar",
-          "AI çatda pul ötkaziş va muloqot",
           "Umumiy maqsadlar",
+          "Oilaviy AI çat",
         ],
       },
       business: {
@@ -299,10 +340,9 @@ export const uz: Copy = {
         caption: "foyda, xarajat va soliq",
         gets: [
           "Foyda va zarar",
-          "Ijara va xaridlar nazorati",
-          "Soliq jamğarmasi va taqvimi",
-          "Egasi uçun AI hisobotlar",
-          "Buxgalter uçun eksport",
+          "Yetkazib beruvçilar va ijara hisobi",
+          "Soliq taqvimi va jamğarmasi",
+          "Keyinroq: litsenziyali hamkorlar va E\u2060-\u2060IMZO orqali soliqni avtomatik tölaş",
         ],
       },
     },
@@ -311,47 +351,57 @@ export const uz: Copy = {
     title: "Örinli savollar",
     list: [
       {
-        ask: "Hisobni ham AI qiladimi?",
+        ask: "Tiyin AI bankmi?",
         answer:
-          "Yöq. Summalar, limitlar va ogohlantirişlar aniq qoidalar bilan hisoblanadi, şuning uçun bir xil maʼlumot doim bir xil natija beradi. AI tayyor raqamlar asosida ovoz, çat va maslahatlar uçun javob beradi.",
-      },
-      {
-        ask: "Maʼlumotlarim qayerda saqlanadi?",
-        answer:
-          "Free va Pro tariflarida — öz telefoningizda. Family va Business bulut orqali sinxronlanadi, çunki bir xil raqamlar bir neça kişiga kerak.",
+          "Yöq. Bu UZCARD, HUMO, Visa va Mastercard kartalari bilan işlaydigan mustaqil şaxsiy moliya yordamçisi. U pulingizni uşlab turmaydi, saqlamaydi va hisob-kitob qilmaydi.",
       },
       {
         ask: "U pulimni ötkaza oladimi?",
         answer:
-          "Öziça — yöq. P2P ötkazma uçun Tiyin kartani tavsiya qiladi va bank ilovasini oçadi, ötkazmani esa siz tasdiqlaysiz.",
+          "Öziça — yöq. Smart Bank Handoff oluvçi maʼlumotlarini tayyorlaydi va bankingiz ilovasini oçadi, siz esa u yerda PIN-kod yoki biometriya bilan tasdiqlaysiz. Tiyin AI bank parollarini saqlamaydi va boşqa ilovalarni Androiddagi AccessibilityService orqali boşqarmaydi.",
+      },
+      {
+        ask: "U bankimga ulanganmi?",
+        answer:
+          "Hozirça yöq: bank APIlariga amaldagi ulanişimiz yöq. Tiyin AI modulli PaymentRail arxitekturasi asosida qurilgan. U hamkorliklar işga tuşgaç, litsenziyali BaaS hamkorlar, tölov şlyuzlari hamda Özbekistonda rejalaştirilgan Open Banking va yagona P2P infratuzilmasiga ulanişga möljallangan.",
+      },
+      {
+        ask: "Maʼlumotlarim qayerda saqlanadi?",
+        answer:
+          "Tiyin AI maxfiylikni birinçi öringa qöyadigan gibrid arxitekturaga ega. Asosiy hisob telefoningizda işlaydi. Bulutli AI ixtiyoriy: u roziligingiz bilan yoqiladi va şaxsiy maʼlumotlari yaşirilgan matnni oladi. Sinxronlaş va boşqa bulutli imkoniyatlar Özbekistonda şifrlangan holda saqlaş, Konstitutsiyaning 31-moddasi va «Şaxsiy maʼlumotlar töğrisida»gi ÖRQ-547-son Qonunni hisobga olib hamda maʼlumotlarni eksport qiliş yoki butunlay öçiriş huquqi bilan loyihalanmoqda.",
+      },
+      {
+        ask: "Hisobni ham AI qiladimi?",
+        answer:
+          "Yöq. Summalar, toifalar, limitlar va ogohlantirişlar Rust va SQLda yozilgan aniq qoidalar bilan hisoblanadi, şuning uçun bir xil maʼlumot doim bir xil natija beradi. AI ovoz, çat va maslahatlar uçun javob beradi. Bu moliyaviy konsultatsiya emas.",
       },
       {
         ask: "Kartalarni qanday qöşaman?",
         answer:
-          "Kamerani kartaga tuting yoki suratini tanlang, Tiyin maʼlumotlarni özi töldiradi. Free tarifida uçtagaça karta qöşiş mumkin.",
+          "Karta maʼlumotlarini kiriting yoki kamerani unga tuting. Bankka kiriş yoki şaxsni tasdiqlaş şart emas. Free tarifida uçtagaça karta qöşiş mumkin.",
       },
       {
         ask: "Şunçaki gapirsam böladimi?",
         answer:
-          "Ha, Pro tarifidan boşlab. Bozorda qança sarflaganingizni ayting, u yozib qöyadi. Ovozni taniş aynan siz ekaningizni bilişga yordam beradi.",
+          "Ovoz ixtiyoriy va Pro tarifiga kiradi. Bozorda qança sarflaganingizni ayting, u yozib qöyadi. Ovoz bilan ötkazmani tayyorlaş ham mumkin, lekin tasdiqlab bölmaydi: buni doim özingiz qölda, PIN-kod yoki biometriya bilan qilasiz.",
       },
       {
-        ask: "Biznesim soliğini tölaydimi?",
+        ask: "Yana nimalar qöşiladi?",
         answer:
-          "Boşida u soliqni hisoblaydi, soliq jamğarmasini oçadi va tölov rekvizitlarini tayyorlaydi. Avtomatik tölov keyinroq, bank va ERI ulangaç paydo böladi.",
+          "Student, Family va Business tariflari, bulutli sinxronlaş va keşbekni avtomatik ötkaziş. Business taxminiy soliq hisobi va soliq taqvimidan boşlanadi. Soliqni avtomatik tölaş litsenziyali BaaS hamkorlar va E-IMZOga boğliq.",
       },
     ],
   },
   start: {
     title: ["Tiyin — eng kiçik tanga.", "Bittasidan boşlang."],
-    body: "Özbekistonda u sömning yuzdan bir qismi. Bu söz dastlab olmaxonni anglatgan: bir paytlar olmaxon möynasi pul örnida işlatilgan. Olmaxondek oz-ozdan jamğariş — butun ğoya şu.",
-    swept: (k) => `Hozirgina oyiga ${money(k)} sömlik namunaviy obunalarni bekor qildingiz. Haqiqiylarida ham sinab körasizmi?`,
+    body: "Özbekistonda u sömning yuzdan bir qismi. Bu söz dastlab olmaxonni anglatgan: bir paytlar olmaxon möynasi pul örnida işlatilgan. Olmaxondek oz-ozdan jamğariş — Tiyin AI va «1 tiyin» tangamizning ğoyasi şu.",
+    swept: (k) => `Hozirgina oyiga ${money(k)} sömlik namunaviy obunalarni bekor qildingiz. Haqiqiylarini ham topamizmi?`,
     telegramLabel: "Telegramda qöşiling",
-    submitFree: "Bepul boşlaş",
-    submit: (plan) => `${plan} tanlaş`,
-    plan: "Tarif:",
-    telegramHint: "Kutiş röyxati, fikr-mulohaza va aloqa uçun Telegram botimizni oçadi.",
+    submitFree: "Bepul yoziliş",
+    submit: (plan) => `${plan} uçun yoziliş`,
+    plan: "Qiziqtirgan tarif:",
+    telegramHint: "Kutiş röyxati va fikr-mulohaza uçun Telegram botimizni oçadi.",
     feedback: "Fikr-mulohaza",
-    contact: "Biz bilan aloqa",
+    contact: "Email yoziş",
   },
 };

@@ -5,6 +5,7 @@ import { Business } from "@/components/Business";
 import { Day } from "@/components/Day";
 import { Features } from "@/components/Features";
 import { Hero } from "@/components/Hero";
+import { How } from "@/components/How";
 import { Nav } from "@/components/Nav";
 import { Parents } from "@/components/Parents";
 import { Pricing } from "@/components/Pricing";
@@ -38,6 +39,7 @@ function Sections() {
   return (
     <main>
       <Hero />
+      <How />
       {!short && <Day />}
       {/* The chat so far is already written in one language, so a new language starts it over. */}
       <Assistant key={lang} />
