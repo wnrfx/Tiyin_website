@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { legalPage } from "@/lib/route";
 import { keepPlace } from "@/lib/scroll";
 import { en, type Copy } from "@/locales/en";
 import { ru } from "@/locales/ru";
@@ -48,8 +49,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang;
-    document.title = t.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
+    const { title, description } = legalPage ? t.legal.pages[legalPage] : t.meta;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   }, [lang, t]);
 
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);

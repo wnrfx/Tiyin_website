@@ -4,6 +4,7 @@ import { Jump, Mark, Switch, button } from "@/components/ui/kit";
 import { coin } from "@/lib/cast";
 import { languages, useCopy, useLanguage, type Lang } from "@/lib/i18n";
 import { useNavTone, usePage } from "@/lib/page";
+import { legalPage } from "@/lib/route";
 import { holdScroll } from "@/lib/scroll";
 
 const links = [
@@ -78,12 +79,14 @@ export function Nav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:gap-7">
-          <Switch
-            label={nav.short}
-            checked={short}
-            onChange={setShort}
-            className="hidden text-[1.0625rem] lg:flex"
-          />
+          {!legalPage && (
+            <Switch
+              label={nav.short}
+              checked={short}
+              onChange={setShort}
+              className="hidden text-[1.0625rem] lg:flex"
+            />
+          )}
           <LanguagePicker />
           <Jump to="start" focus="telegram-cta" className={button("sm", "max-sm:px-4")}>
             {nav.cta}
@@ -149,20 +152,22 @@ export function Nav() {
                   {nav.links[l.to]}
                 </Jump>
               ))}
-              <div className="mt-auto pt-10">
-                <p className="max-w-[22rem]">
-                  {nav.hint}
-                </p>
-                <Switch
-                  label={nav.short}
-                  checked={short}
-                  onChange={(next) => {
-                    setOpen(false);
-                    setShort(next);
-                  }}
-                  className="mt-3 text-xl"
-                />
-              </div>
+              {!legalPage && (
+                <div className="mt-auto pt-10">
+                  <p className="max-w-[22rem]">
+                    {nav.hint}
+                  </p>
+                  <Switch
+                    label={nav.short}
+                    checked={short}
+                    onChange={(next) => {
+                      setOpen(false);
+                      setShort(next);
+                    }}
+                    className="mt-3 text-xl"
+                  />
+                </div>
+              )}
             </nav>
           </motion.div>
         )}

@@ -66,7 +66,7 @@ export function Start() {
 function SignUp() {
   const { plan, setPlan } = usePage();
   const { lang } = useLanguage();
-  const { start } = useCopy();
+  const { nav, start } = useCopy();
   const chosen = plans.find((p) => p.id === plan)!;
 
   return (
@@ -126,6 +126,15 @@ function SignUp() {
         >
           {start.contact}
         </a>
+        {(["privacy", "terms"] as const).map((id) => (
+          <a
+            key={id}
+            href={legalUrls[id]}
+            className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
+          >
+            {nav[id]}
+          </a>
+        ))}
       </div>
     </div>
   );
@@ -188,18 +197,11 @@ export function Footer() {
           <a href={CONTACT_URL} className={cn(legalLink, "max-w-full break-all")}>
             {CONTACT_EMAIL}
           </a>
-          {(["privacy", "terms"] as const).map((id) => {
-            const url = legalUrls[id];
-            return url ? (
-              <a key={id} href={url} className={legalLink}>
-                {nav[id]}
-              </a>
-            ) : (
-              <span key={id} className="inline-flex min-h-11 items-center">
-                {nav[id]} ({nav.pending})
-              </span>
-            );
-          })}
+          {(["privacy", "terms"] as const).map((id) => (
+            <a key={id} href={legalUrls[id]} className={legalLink}>
+              {nav[id]}
+            </a>
+          ))}
         </div>
         <p className="mt-4 max-w-[60rem]">{nav.legal}</p>
         <p className="mt-4">© {new Date().getFullYear()} Tiyin AI</p>

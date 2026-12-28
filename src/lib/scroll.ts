@@ -31,6 +31,28 @@ export function jumpTo(y: number) {
   }
 }
 
+/** Land on the section named in the address. The page is drawn by script, so the browser can miss it. */
+export function openAtHash() {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (!target) return;
+  const land = () => {
+    const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    jumpTo(target.getBoundingClientRect().top + window.scrollY - margin);
+  };
+  // Once now, and once more when the font has settled the line breaks.
+  land();
+  let live = true;
+  const stop = () => (live = false);
+  window.addEventListener("wheel", stop, { once: true, passive: true });
+  window.addEventListener("touchstart", stop, { once: true, passive: true });
+  document.fonts.ready.then(() => live && land());
+  return () => {
+    stop();
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchstart", stop);
+  };
+}
+
 /** Where to land if the section you were reading is hidden by the short version. */
 const nextAfter: Record<string, string> = {
   day: "assistant",

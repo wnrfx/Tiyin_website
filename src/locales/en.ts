@@ -8,6 +8,17 @@ export const en = {
     description:
       "Tiyin AI is an independent finance assistant for Uzbekistan that works across UZCARD, HUMO, Visa and Mastercard cards. It tracks spending, subscriptions and P2P limits. It is not a bank and never holds your money.",
   },
+  legal: {
+    pages: {
+      privacy: { title: "Privacy Policy | Tiyin AI", description: "How Tiyin AI handles personal data: what is processed, where it stays, and your rights." },
+      terms: { title: "Terms of Use & Public Offer | Tiyin AI", description: "The terms for using Tiyin AI during Early Access. Tiyin AI is not a bank and never holds user funds." },
+    },
+    back: "Back to Home",
+    updated: "Last updated",
+    contents: "Contents",
+    englishOnly: "This document is currently available in English.",
+    note: "This document applies to the Early Access version of Tiyin AI. It will be updated with full LLC details upon commercial launch.",
+  },
   money,
   millions: (m: number) => `${m}m`,
   units: { k: "k", m: "m" },
@@ -39,7 +50,6 @@ export const en = {
       "Tiyin AI is an independent financial technology assistant and is not a bank, payment organization, or financial institution. Tiyin AI does not hold, custody, or directly settle user funds. All domestic pricing is in Uzbek soums (UZS). Bank and payment network names/logos are trademarks of their respective owners.",
     privacy: "Privacy Policy",
     terms: "Terms / Public Offer",
-    pending: "in preparation",
   },
   alt: {
     everyone: "A felted red squirrel holding up a single brass coin",

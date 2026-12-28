@@ -2,6 +2,7 @@ import { useId, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } 
 import { motion } from "motion/react";
 import { useCopy } from "@/lib/i18n";
 import { tones, type Tone } from "@/lib/page";
+import { legalPage } from "@/lib/route";
 import type { Status } from "@/lib/plans";
 import { glideTo } from "@/lib/scroll";
 import { cn } from "@/utils/cn";
@@ -73,20 +74,34 @@ export function Badge({ status, className }: { status: Status; className?: strin
   );
 }
 
+/** Where the navigation, the footer and the buttons lead. */
+const homeSections = new Set([
+  "top",
+  "assistant",
+  "subscriptions",
+  "families",
+  "business",
+  "features",
+  "pricing",
+  "questions",
+  "start",
+]);
+
 type JumpProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> & {
   to: string;
   focus?: string;
   onJump?: () => void;
 };
 
-/** An in-page link that glides instead of teleporting. */
+/** An in-page link that glides instead of teleporting. From a legal page, it leads back to that part of the home page. */
 export function Jump({ to, focus, onJump, ...props }: JumpProps) {
+  const away = legalPage !== null && homeSections.has(to);
   return (
     <a
       {...props}
-      href={`#${to}`}
+      href={away ? (to === "top" ? "/" : `/#${to}`) : `#${to}`}
       onClick={(event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || away) return;
         event.preventDefault();
         onJump?.();
         glideTo(to, focus);

@@ -2,7 +2,9 @@
 
 Landing page for **Tiyin AI**, an independent finance assistant for Uzbekistan. It is not a bank and does not hold user funds.
 
-Copy lives in `src/locales` (EN, RU, UZ). `early` / `soon` statuses are in `src/components/Features.tsx` and `src/lib/plans.ts`, and the contact email and legal document links are in `src/lib/contact.ts`.
+Copy lives in `src/locales` (EN, RU, UZ). `early` / `soon` statuses are in `src/components/Features.tsx` and `src/lib/plans.ts`, and the contact email is in `src/lib/contact.ts`.
+
+The legal pages, `/privacy` and `/terms`, are written in `src/legal/en`. Company details go in `src/legal/operator.ts`, which both pages read.
 
 ## Tech stack
 

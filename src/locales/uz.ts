@@ -9,6 +9,17 @@ export const uz: Copy = {
     description:
       "Tiyin AI — Özbekiston uçun mustaqil moliyaviy yordamçi. UZCARD, HUMO, Visa va Mastercard kartalari bilan işlaydi, xarajatlar, obunalar va P2P limitlarini kuzatadi. U bank emas va pulingizni saqlamaydi.",
   },
+  legal: {
+    pages: {
+      privacy: { title: "Maxfiylik siyosati | Tiyin AI", description: "Tiyin AI şaxsiy maʼlumotlar bilan qanday işlaydi: nima qayta işlanadi, qayerda saqlanadi va huquqlaringiz." },
+      terms: { title: "Şartlar va ommaviy oferta | Tiyin AI", description: "Erta kiriş davrida Tiyin AIdan foydalaniş şartlari. Tiyin AI bank emas va foydalanuvçilar mablağini saqlamaydi." },
+    },
+    back: "Boş sahifaga",
+    updated: "Yangilangan",
+    contents: "Mundarija",
+    englishOnly: "Bu hujjat hozirça faqat ingliz tilida. Özbekça tarjimasi tayyorlanmoqda.",
+    note: "Bu hujjat Tiyin AIning erta kiriş versiyasiga tegişli. Tijoriy işga tuşirilganda MÇJning töliq maʼlumotlari qöşiladi.",
+  },
   money,
   millions: (m) => `${m}\u00a0mln`,
   units: { k: "ming", m: "mln" },
@@ -40,7 +51,6 @@ export const uz: Copy = {
       "Tiyin AI — mustaqil moliyaviy texnologik yordamçi. U bank, tölov taşkiloti yoki moliya muassasasi emas. Tiyin AI foydalanuvçilar mablağini uşlab turmaydi, saqlamaydi va bevosita hisob-kitob qilmaydi. Mamlakat içidagi barça narxlar özbek sömida (UZS). Bank va tölov tarmoqlari nomlari hamda logotiplari tegişli egalarining tovar belgilaridir.",
     privacy: "Maxfiylik siyosati",
     terms: "Şartlar / Ommaviy oferta",
-    pending: "tayyorlanmoqda",
   },
   alt: {
     everyone: "Bitta jez tanga uşlab turgan kigizdan yasalgan malla olmaxon",
